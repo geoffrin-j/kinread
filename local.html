@@ -1,0 +1,822 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<script>
+/* Local stand-in for the claude.ai runtime: a tiny document store in localStorage. */
+(function(){
+  const KEY="familyLibrary.local.v2";
+  const SEED={"books":{"b001":{"addedAt":"2026-11-23","author":"Nicola Tuxworth","cat":0,"copies":1,"lang":"en","maxAge":4,"minAge":2,"note":"","shelf":"","title":"Messy","verify":false},"b002":{"addedAt":"2026-11-23","author":"Heather Amery, ill. Stephen Cartwright (Usborne)","cat":0,"copies":1,"lang":"en","maxAge":4,"minAge":2,"note":"","shelf":"","title":"The First Hundred Words","verify":false},"b003":{"addedAt":"2026-11-23","author":"Lerryn Korda","cat":0,"copies":1,"lang":"en","maxAge":5,"minAge":2,"note":"","shelf":"","title":"Lulu and Bob","verify":true},"b004":{"addedAt":"2026-11-23","author":"Nick Butterworth","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"The Cross Rabbit","verify":true},"b005":{"addedAt":"2026-11-23","author":"Rachel Pank","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"Leo and the Wallpaper Jungle","verify":false},"b006":{"addedAt":"2026-11-23","author":"Melanie Joyce, ill. James Newman Gray","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"The Magical Toy Box","verify":false},"b007":{"addedAt":"2026-11-23","author":"Buzz Books","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"Spring Awakening","verify":false},"b008":{"addedAt":"2026-11-23","author":"Linda Jennings","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"Penny and Pup","verify":false},"b009":{"addedAt":"2026-11-23","author":"","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"The Enormous Turnip","verify":false},"b010":{"addedAt":"2026-11-23","author":"Lloyd's TLB","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"A Crocodile for Billy","verify":true},"b011":{"addedAt":"2026-11-23","author":"Jez Alborough","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"Captain Duck","verify":false},"b012":{"addedAt":"2026-11-23","author":"Ladybird","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"Starting School","verify":false},"b013":{"addedAt":"2026-11-23","author":"Marks & Spencer","cat":0,"copies":1,"lang":"en","maxAge":7,"minAge":3,"note":"","shelf":"","title":"Snow White and the Seven Dwarfs","verify":false},"b014":{"addedAt":"2026-11-23","author":"Franz Brandenberg & Aliki","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":4,"note":"","shelf":"","title":"Cock-a-Doodle-Doo!","verify":false},"b015":{"addedAt":"2026-11-23","author":"First Readers","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":4,"note":"","shelf":"","title":"The Gingerbread Man","verify":false},"b016":{"addedAt":"2026-11-23","author":"Read It Yourself with Ladybird","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":4,"note":"","shelf":"","title":"The Town Mouse and the Country Mouse","verify":false},"b017":{"addedAt":"2026-11-23","author":"Enid Blyton","cat":0,"copies":1,"lang":"en","maxAge":7,"minAge":4,"note":"","shelf":"","title":"Noddy","verify":false},"b018":{"addedAt":"2026-11-23","author":"Alistair Hedley","cat":0,"copies":1,"lang":"en","maxAge":5,"minAge":0,"note":"","shelf":"","title":"Nursery Rhymes","verify":true},"b019":{"addedAt":"2026-11-23","author":"Ian Whybrow, ill. Russell Ayto","cat":0,"copies":1,"lang":"en","maxAge":4,"minAge":2,"note":"","shelf":"","title":"Quacky Quack-Quack!","verify":false},"b020":{"addedAt":"2026-11-23","author":"Brimax","cat":0,"copies":1,"lang":"en","maxAge":5,"minAge":3,"note":"","shelf":"","title":"Fun with Words: The Mouse Family","verify":false},"b021":{"addedAt":"2026-11-23","author":"Disney","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"The Princess and the Frog","verify":false},"b022":{"addedAt":"2026-11-23","author":"Mara Bergman","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"Sylvie's Seahorse","verify":true},"b023":{"addedAt":"2026-11-23","author":"Oxford Reading Tree (Biff, Chip and Kipper), Level 2","cat":0,"copies":1,"lang":"en","maxAge":6,"minAge":4,"note":"","shelf":"","title":"The Red Hen","verify":false},"b024":{"addedAt":"2026-11-23","author":"Quentin Blake","cat":0,"copies":1,"lang":"en","maxAge":7,"minAge":4,"note":"","shelf":"","title":"Cockatoos","verify":false},"b025":{"addedAt":"2026-11-23","author":"Disney","cat":0,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"Bambi","verify":false},"b026":{"addedAt":"2026-11-23","author":"OM Books","cat":1,"copies":2,"lang":"en","maxAge":8,"minAge":5,"note":"Possibly 2 copies","shelf":"","title":"The Box of Biscuits","verify":false},"b027":{"addedAt":"2026-11-23","author":"OM Books","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"The Ungrateful Traveller","verify":false},"b028":{"addedAt":"2026-11-23","author":"OM Books","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"The Tortoise and the Hare","verify":false},"b029":{"addedAt":"2026-11-23","author":"OM Books","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"The Hungry Fox and the Shepherds","verify":false},"b030":{"addedAt":"2026-11-23","author":"OM Books","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"The Goose That Laid the Golden Eggs","verify":false},"b031":{"addedAt":"2026-11-23","author":"OM Books","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"The Clever Fox and the Goat","verify":false},"b032":{"addedAt":"2026-11-23","author":"OM Books","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"After Three Days","verify":false},"b033":{"addedAt":"2026-11-23","author":"OM Books","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"The Jackal Learns a Lesson","verify":false},"b034":{"addedAt":"2026-11-23","author":"Favourite Tales","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"Pinocchio","verify":false},"b035":{"addedAt":"2026-11-23","author":"Favourite Tales","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":5,"note":"","shelf":"","title":"The Elves and the Shoemaker","verify":false},"b036":{"addedAt":"2026-11-23","author":"","cat":1,"copies":1,"lang":"en","maxAge":9,"minAge":5,"note":"","shelf":"","title":"Ali Baba and the Forty Thieves","verify":false},"b037":{"addedAt":"2026-11-23","author":"Charles Baker Books","cat":1,"copies":1,"lang":"en","maxAge":9,"minAge":5,"note":"","shelf":"","title":"The Adventures of Tom Thumb","verify":true},"b038":{"addedAt":"2026-11-23","author":"Nicola Baxter","cat":1,"copies":1,"lang":"en","maxAge":9,"minAge":5,"note":"","shelf":"","title":"Magical Stories for Girls","verify":false},"b039":{"addedAt":"2026-11-23","author":"Navneet","cat":1,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Moral Tales","verify":false},"b040":{"addedAt":"2026-11-23","author":"Grandreams","cat":1,"copies":1,"lang":"en","maxAge":8,"minAge":3,"note":"Read-aloud","shelf":"","title":"365 Bedtime Stories","verify":false},"b041":{"addedAt":"2026-11-23","author":"Shree Book Centre","cat":1,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Vikram and Vetal","verify":false},"b042":{"addedAt":"2026-11-23","author":"Dr. K. Sreekumar","cat":1,"copies":1,"lang":"ml","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Manja Pavada","verify":true},"b043":{"addedAt":"2026-11-23","author":"Einstein Box","cat":2,"copies":1,"lang":"en","maxAge":7,"minAge":4,"note":"","shelf":"","title":"Ria Grows a Plant","verify":false},"b044":{"addedAt":"2026-11-23","author":"","cat":2,"copies":1,"lang":"en","maxAge":12,"minAge":6,"note":"","shelf":"","title":"Kids' Riddles","verify":true},"b045":{"addedAt":"2026-11-23","author":"","cat":2,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"100 Maths Puzzles","verify":false},"b046":{"addedAt":"2026-11-23","author":"Jane Bull (DK)","cat":2,"copies":1,"lang":"en","maxAge":9,"minAge":5,"note":"","shelf":"","title":"The Rainy Day Book","verify":false},"b047":{"addedAt":"2026-11-23","author":"","cat":2,"copies":1,"lang":"en","maxAge":10,"minAge":5,"note":"","shelf":"","title":"365 Things to Make and Do","verify":false},"b048":{"addedAt":"2026-11-23","author":"Neil Buchanan","cat":2,"copies":1,"lang":"en","maxAge":12,"minAge":6,"note":"","shelf":"","title":"Great Art Attack Stuff","verify":false},"b049":{"addedAt":"2026-11-23","author":"Shafi Kottayil","cat":2,"copies":1,"lang":"ml","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Kalichu Padichu Midukkaravam","verify":true},"b050":{"addedAt":"2026-11-23","author":"Gopinath Muthukad","cat":2,"copies":1,"lang":"ml","maxAge":null,"minAge":12,"note":"Moved from fiction – move back if it's a story book","shelf":"","title":"Magic Magic","verify":true},"b051":{"addedAt":"2026-11-23","author":"Just Read","cat":3,"copies":1,"lang":"en","maxAge":9,"minAge":6,"note":"","shelf":"","title":"The Acorn Club","verify":true},"b052":{"addedAt":"2026-11-23","author":"Lincoln Peirce","cat":3,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Big Nate on a Roll","verify":false},"b053":{"addedAt":"2026-11-23","author":"Lincoln Peirce","cat":3,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Big Nate Blasts Off","verify":false},"b054":{"addedAt":"2026-11-23","author":"E.B. White","cat":3,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Charlotte's Web","verify":false},"b055":{"addedAt":"2026-11-23","author":"Geronimo Stilton","cat":3,"copies":1,"lang":"en","maxAge":10,"minAge":7,"note":"","shelf":"","title":"Geronimo Stilton: The Mona Mousa Code","verify":false},"b056":{"addedAt":"2026-11-23","author":"Geronimo Stilton","cat":3,"copies":1,"lang":"en","maxAge":10,"minAge":7,"note":"","shelf":"","title":"Geronimo Stilton: Valentine's Day Disaster","verify":false},"b057":{"addedAt":"2026-11-23","author":"Geronimo Stilton","cat":3,"copies":1,"lang":"en","maxAge":10,"minAge":7,"note":"","shelf":"","title":"Micekings: The Famous Fjord Race","verify":false},"b058":{"addedAt":"2026-11-23","author":"Geronimo Stilton","cat":3,"copies":1,"lang":"en","maxAge":10,"minAge":7,"note":"","shelf":"","title":"Cavemice: I'm a Scaredy-Mouse!","verify":false},"b059":{"addedAt":"2026-11-23","author":"Thea Stilton","cat":3,"copies":1,"lang":"en","maxAge":10,"minAge":7,"note":"","shelf":"","title":"Thea Stilton and the Mystery in Paris","verify":false},"b060":{"addedAt":"2026-11-23","author":"Roald Dahl","cat":3,"copies":1,"lang":"en","maxAge":11,"minAge":7,"note":"","shelf":"","title":"Charlie and the Great Glass Elevator","verify":false},"b061":{"addedAt":"2026-11-23","author":"Enid Blyton","cat":3,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Five Have a Wonderful Time (Famous Five)","verify":false},"b062":{"addedAt":"2026-11-23","author":"Enid Blyton","cat":3,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Five Get into Trouble (Famous Five)","verify":false},"b063":{"addedAt":"2026-11-23","author":"Tetsuko Kuroyanagi (Malayalam translation)","cat":3,"copies":1,"lang":"ml","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Totto-chan: The Little Girl at the Window","verify":false},"b064":{"addedAt":"2026-11-23","author":"Subhash Chandran","cat":3,"copies":1,"lang":"ml","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Bhoomi Ammayum Makkalum","verify":true},"b065":{"addedAt":"2026-11-23","author":"R.K. Narayan","cat":3,"copies":1,"lang":"en","maxAge":13,"minAge":9,"note":"","shelf":"","title":"Malgudi Adventures","verify":false},"b066":{"addedAt":"2026-11-23","author":"Michael Morpurgo","cat":3,"copies":1,"lang":"en","maxAge":13,"minAge":9,"note":"","shelf":"","title":"Farm Boy","verify":false},"b067":{"addedAt":"2026-11-23","author":"J.K. Rowling","cat":3,"copies":1,"lang":"en","maxAge":null,"minAge":9,"note":"","shelf":"","title":"Harry Potter and the Philosopher's Stone","verify":false},"b068":{"addedAt":"2026-11-23","author":"J.K. Rowling","cat":3,"copies":1,"lang":"en","maxAge":null,"minAge":9,"note":"","shelf":"","title":"Harry Potter and the Prisoner of Azkaban","verify":false},"b069":{"addedAt":"2026-11-23","author":"Andrew Lang","cat":4,"copies":1,"lang":"en","maxAge":13,"minAge":9,"note":"Moved from story collections","shelf":"","title":"Arabian Nights","verify":false},"b070":{"addedAt":"2026-11-23","author":"Rudyard Kipling","cat":4,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"The Jungle Book","verify":false},"b071":{"addedAt":"2026-11-23","author":"Oscar Wilde","cat":4,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"The Happy Prince and Other Tales","verify":false},"b072":{"addedAt":"2026-11-23","author":"Lewis Carroll","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":8,"note":"","shelf":"","title":"Alice's Adventures in Wonderland","verify":false},"b073":{"addedAt":"2026-11-23","author":"E. Nesbit","cat":4,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"The Railway Children","verify":false},"b074":{"addedAt":"2026-11-23","author":"Robert Louis Stevenson","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"Treasure Island","verify":false},"b075":{"addedAt":"2026-11-23","author":"Daniel Defoe","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"Robinson Crusoe","verify":false},"b076":{"addedAt":"2026-11-23","author":"Edgar Rice Burroughs","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"Tarzan of the Apes","verify":false},"b077":{"addedAt":"2026-11-23","author":"H.G. Wells","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":11,"note":"","shelf":"","title":"The Time Machine","verify":false},"b078":{"addedAt":"2026-11-23","author":"Charles Dickens","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":11,"note":"","shelf":"","title":"Oliver Twist","verify":false},"b079":{"addedAt":"2026-11-23","author":"Alexandre Dumas","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":12,"note":"","shelf":"","title":"The Three Musketeers","verify":false},"b080":{"addedAt":"2026-11-23","author":"Alexandre Dumas","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":12,"note":"","shelf":"","title":"The Count of Monte Cristo","verify":false},"b081":{"addedAt":"2026-11-23","author":"Charles Dickens","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":12,"note":"","shelf":"","title":"Great Expectations","verify":false},"b082":{"addedAt":"2026-11-23","author":"Charles Dickens","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":13,"note":"","shelf":"","title":"A Tale of Two Cities","verify":false},"b083":{"addedAt":"2026-11-23","author":"Jane Austen","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":14,"note":"","shelf":"","title":"Pride and Prejudice","verify":false},"b084":{"addedAt":"2026-11-23","author":"University of Kerala","cat":4,"copies":1,"lang":"en","maxAge":null,"minAge":15,"note":"","shelf":"","title":"One Act Plays","verify":false},"b085":{"addedAt":"2026-11-23","author":"Paulo Coelho","cat":5,"copies":1,"lang":"en","maxAge":null,"minAge":14,"note":"","shelf":"","title":"The Alchemist","verify":false},"b086":{"addedAt":"2026-11-23","author":"Dan Brown","cat":5,"copies":1,"lang":"en","maxAge":null,"minAge":16,"note":"","shelf":"","title":"Origin","verify":false},"b087":{"addedAt":"2026-11-23","author":"Dr. Laurence B. Brown","cat":5,"copies":1,"lang":"en","maxAge":null,"minAge":16,"note":"","shelf":"","title":"The Eighth Scroll","verify":false},"b088":{"addedAt":"2026-11-23","author":"DK Eye Wonder","cat":6,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Weather","verify":false},"b089":{"addedAt":"2026-11-23","author":"Science Made Easy","cat":6,"copies":1,"lang":"en","maxAge":13,"minAge":9,"note":"","shelf":"","title":"Earth and Atmosphere","verify":false},"b090":{"addedAt":"2026-11-23","author":"","cat":6,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Children's Dictionary","verify":false},"b091":{"addedAt":"2026-11-23","author":"National Geographic","cat":6,"copies":1,"lang":"en","maxAge":null,"minAge":8,"note":"","shelf":"","title":"National Geographic Answer Book: 10,001 Fast Facts About Our World","verify":false},"b092":{"addedAt":"2026-11-23","author":"Ed. Jack Challoner, preface by Trevor Baylis","cat":6,"copies":1,"lang":"en","maxAge":null,"minAge":9,"note":"","shelf":"","title":"1001 Inventions That Changed the World","verify":false},"b093":{"addedAt":"2026-11-23","author":"","cat":6,"copies":1,"lang":"en","maxAge":10,"minAge":9,"note":"","shelf":"","title":"LSS 2025 (Class 4 scholarship exam)","verify":false},"b094":{"addedAt":"2026-11-23","author":"Encyclopaedia Britannica","cat":6,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"Britannica Reference Encyclopedia","verify":false},"b095":{"addedAt":"2026-11-23","author":"Wonder House Books","cat":7,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"World's Greatest Leaders","verify":false},"b096":{"addedAt":"2026-11-23","author":"Janic Publishers","cat":7,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Jawaharlal Nehru","verify":true},"b097":{"addedAt":"2026-11-23","author":"Janic Publishers","cat":7,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Rabindranath Tagore","verify":true},"b098":{"addedAt":"2026-11-23","author":"Janic Publishers","cat":7,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"James Watt","verify":true},"b099":{"addedAt":"2026-11-23","author":"","cat":7,"copies":1,"lang":"en","maxAge":null,"minAge":8,"note":"","shelf":"","title":"Queen Elizabeth: A Platinum Jubilee Celebration","verify":false},"b100":{"addedAt":"2026-11-23","author":"Wonder House Books","cat":7,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"World's Greatest Sports Stars","verify":false},"b101":{"addedAt":"2026-11-23","author":"Sharon Books","cat":7,"copies":1,"lang":"en","maxAge":13,"minAge":9,"note":"","shelf":"","title":"World Famous Scientists","verify":true},"b102":{"addedAt":"2026-11-23","author":"H & C Books","cat":7,"copies":1,"lang":"en","maxAge":13,"minAge":9,"note":"","shelf":"","title":"Freedom Fighters","verify":false},"b103":{"addedAt":"2026-11-23","author":"Sachin Tendulkar (autobiography)","cat":7,"copies":1,"lang":"en","maxAge":null,"minAge":12,"note":"","shelf":"","title":"Playing It My Way","verify":false},"b104":{"addedAt":"2026-11-23","author":"Life Issues series","cat":8,"copies":1,"lang":"en","maxAge":null,"minAge":4,"note":"Read together with a parent","shelf":"","title":"Good Touch, Bad Touch","verify":false},"b105":{"addedAt":"2026-11-23","author":"Life Issues series","cat":8,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Teasing","verify":false},"b106":{"addedAt":"2026-11-23","author":"Life Issues series","cat":8,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Bullying","verify":false},"b107":{"addedAt":"2026-11-23","author":"Life Issues series","cat":8,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Making Choices","verify":false},"b108":{"addedAt":"2026-11-23","author":"Life Issues series","cat":8,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Respecting Others","verify":false},"b109":{"addedAt":"2026-11-23","author":"Life Issues series","cat":8,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Anger","verify":true},"b110":{"addedAt":"2026-11-23","author":"Life Issues series","cat":8,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Insults","verify":true},"b111":{"addedAt":"2026-11-23","author":"Life Issues series","cat":8,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Prejudices","verify":false},"b112":{"addedAt":"2026-11-23","author":"Life Issues series","cat":8,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Violence","verify":false},"b113":{"addedAt":"2026-11-23","author":"Stephen R. Covey","cat":8,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"Kids' edition or the adult original?","shelf":"","title":"The Leader in Me","verify":true},"b114":{"addedAt":"2026-11-23","author":"DK Books","cat":8,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"The Winner's Manual","verify":true},"b115":{"addedAt":"2026-11-23","author":"Shiv Khera","cat":8,"copies":1,"lang":"en","maxAge":null,"minAge":14,"note":"","shelf":"","title":"You Can Win","verify":false},"b116":{"addedAt":"2026-11-23","author":"Dale Carnegie","cat":8,"copies":1,"lang":"en","maxAge":null,"minAge":14,"note":"","shelf":"","title":"How to Win Friends and Influence People","verify":false},"b117":{"addedAt":"2026-11-23","author":"John Gray","cat":8,"copies":1,"lang":"en","maxAge":null,"minAge":18,"note":"","shelf":"","title":"Men Are from Mars, Women Are from Venus","verify":false},"b118":{"addedAt":"2026-11-23","author":"Yasmin Ibrahim","cat":9,"copies":1,"lang":"en","maxAge":5,"minAge":2,"note":"","shelf":"","title":"I Can Say Bismillah","verify":false},"b119":{"addedAt":"2026-11-23","author":"Goodword Books","cat":9,"copies":1,"lang":"en","maxAge":6,"minAge":3,"note":"","shelf":"","title":"Animal Arabic","verify":false},"b120":{"addedAt":"2026-11-23","author":"","cat":9,"copies":1,"lang":"en","maxAge":8,"minAge":4,"note":"","shelf":"","title":"Hajj Picture Book","verify":false},"b121":{"addedAt":"2026-11-23","author":"Saniyasnain Khan (Goodword)","cat":9,"copies":1,"lang":"en","maxAge":8,"minAge":4,"note":"","shelf":"","title":"My Quran Friends","verify":false},"b122":{"addedAt":"2026-11-23","author":"Moazzam Zaman","cat":9,"copies":1,"lang":"en","maxAge":9,"minAge":5,"note":"","shelf":"","title":"The Story of Adam","verify":false},"b123":{"addedAt":"2026-11-23","author":"Moazzam Zaman","cat":9,"copies":1,"lang":"en","maxAge":9,"minAge":5,"note":"","shelf":"","title":"The Story of Nuh","verify":false},"b124":{"addedAt":"2026-11-23","author":"Vinnie Rahman","cat":9,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Allah and Me","verify":true},"b125":{"addedAt":"2026-11-23","author":"Arshad Al Hikami","cat":9,"copies":1,"lang":"ml","maxAge":10,"minAge":6,"note":"","shelf":"","title":"Makkalodu Parayanulla Kadhakal","verify":false},"b126":{"addedAt":"2026-11-23","author":"","cat":9,"copies":1,"lang":"en","maxAge":10,"minAge":6,"note":"","shelf":"","title":"20 Hadith for Kids","verify":false},"b127":{"addedAt":"2026-11-23","author":"","cat":9,"copies":1,"lang":"ml","maxAge":12,"minAge":7,"note":"","shelf":"","title":"Allahuvinte Albhuthalokam","verify":false},"b128":{"addedAt":"2026-11-23","author":"Arshad Al Hikami","cat":9,"copies":1,"lang":"ml","maxAge":12,"minAge":8,"note":"","shelf":"","title":"Pravachaka Kadhakal","verify":false},"b129":{"addedAt":"2026-11-23","author":"Nafees Khan","cat":9,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"The Story of Fatima","verify":false},"b130":{"addedAt":"2026-11-23","author":"Goodword Books","cat":9,"copies":1,"lang":"en","maxAge":12,"minAge":8,"note":"","shelf":"","title":"101 Sahaba Stories","verify":false},"b131":{"addedAt":"2026-11-23","author":"","cat":10,"copies":1,"lang":"en","maxAge":null,"minAge":0,"note":"Check which edition","shelf":"","title":"The Most Beautiful Names of Allah","verify":true},"b132":{"addedAt":"2026-11-23","author":"Abdul Jabbar Abdullah","cat":10,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"Asma-ul-Husna","verify":false},"b133":{"addedAt":"2026-11-23","author":"","cat":10,"copies":1,"lang":"en","maxAge":null,"minAge":0,"note":"","shelf":"","title":"Quran Transliteration","verify":false},"b134":{"addedAt":"2026-11-23","author":"Dr. Abdulazeez Abdulraheem (Understand Quran Academy)","cat":10,"copies":1,"lang":"en","maxAge":null,"minAge":12,"note":"","shelf":"","title":"80% of Quranic Words","verify":false},"b135":{"addedAt":"2026-11-23","author":"Understand Quran Academy","cat":10,"copies":1,"lang":"ml","maxAge":null,"minAge":12,"note":"","shelf":"","title":"Understand Quran (Malayalam)","verify":false},"b136":{"addedAt":"2026-11-23","author":"","cat":10,"copies":1,"lang":"en","maxAge":null,"minAge":12,"note":"","shelf":"","title":"Quran Translation","verify":false},"b137":{"addedAt":"2026-11-23","author":"Muhammad Sha Moulavi","cat":10,"copies":1,"lang":"ml","maxAge":null,"minAge":12,"note":"","shelf":"","title":"Tajweed","verify":false},"b138":{"addedAt":"2026-11-23","author":"K.C. Abdullah Moulavi","cat":10,"copies":1,"lang":"ml","maxAge":null,"minAge":14,"note":"","shelf":"","title":"Allahu Quranil","verify":true},"b139":{"addedAt":"2026-11-23","author":"M.M. Akbar","cat":10,"copies":1,"lang":"ml","maxAge":null,"minAge":15,"note":"","shelf":"","title":"Quran Krodeekarana Charithram","verify":false},"b140":{"addedAt":"2026-11-23","author":"Imam an-Nawawi","cat":11,"copies":1,"lang":"en","maxAge":null,"minAge":12,"note":"","shelf":"","title":"40 Hadith of Imam Nawawi","verify":false},"b141":{"addedAt":"2026-11-23","author":"Sheikh Abdullah ibn Muhammad ibn Abdul Wahhab","cat":11,"copies":1,"lang":"en","maxAge":null,"minAge":14,"note":"","shelf":"","title":"Abridged Biography of the Prophet","verify":true},"b142":{"addedAt":"2026-11-23","author":"Sheikh Muhammad Nasiruddin al-Albani","cat":11,"copies":1,"lang":"ml","maxAge":null,"minAge":15,"note":"","shelf":"","title":"Nabiyude Namaskaram","verify":false},"b143":{"addedAt":"2026-11-23","author":"M.M. Akbar","cat":11,"copies":1,"lang":"ml","maxAge":null,"minAge":15,"note":"","shelf":"","title":"Hadeethukalude Pramanikatha","verify":false},"b144":{"addedAt":"2026-11-23","author":"Wisdom series","cat":12,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"Abu Bakr as-Siddiq","verify":false},"b145":{"addedAt":"2026-11-23","author":"Wisdom series","cat":12,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"Umar ibn al-Khattab","verify":false},"b146":{"addedAt":"2026-11-23","author":"Wisdom series","cat":12,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"Uthman ibn Affan","verify":false},"b147":{"addedAt":"2026-11-23","author":"Wisdom series","cat":12,"copies":1,"lang":"en","maxAge":null,"minAge":10,"note":"","shelf":"","title":"Ali ibn Abi Talib","verify":false},"b148":{"addedAt":"2026-11-23","author":"Arshad Al Hikami","cat":12,"copies":1,"lang":"ml","maxAge":null,"minAge":10,"note":"","shelf":"","title":"4 Khaleefas","verify":false},"b149":{"addedAt":"2026-11-23","author":"Shaikh Muhammad Karakunnu","cat":12,"copies":1,"lang":"ml","maxAge":null,"minAge":14,"note":"","shelf":"","title":"Farooq Umar","verify":false},"b150":{"addedAt":"2026-11-23","author":"Abdul Haq Sullami","cat":12,"copies":1,"lang":"ml","maxAge":null,"minAge":14,"note":"","shelf":"","title":"Amr ibn al-Aas","verify":false},"b151":{"addedAt":"2026-11-23","author":"Sheikh Ali ibn Muhammad al-Imran","cat":12,"copies":1,"lang":"ml","maxAge":null,"minAge":14,"note":"","shelf":"","title":"Arivine Snehichavarude Kadhakal","verify":false},"b152":{"addedAt":"2026-11-23","author":"Kabeer M. Parali","cat":12,"copies":1,"lang":"ml","maxAge":null,"minAge":15,"note":"","shelf":"","title":"Chanthamarnna Vyakthithwam","verify":false},"b153":{"addedAt":"2026-11-23","author":"M.M. Akbar","cat":13,"copies":1,"lang":"ml","maxAge":null,"minAge":12,"note":"","shelf":"","title":"Allahuvine Ariyuka","verify":false},"b154":{"addedAt":"2026-11-23","author":"Abdul Malik Morayoor","cat":13,"copies":1,"lang":"ml","maxAge":null,"minAge":14,"note":"","shelf":"","title":"Rathri Namaskaram","verify":false},"b155":{"addedAt":"2026-11-23","author":"C. Muhammad Saleem Sullami","cat":13,"copies":1,"lang":"ml","maxAge":null,"minAge":15,"note":"","shelf":"","title":"Paralokam","verify":false},"b156":{"addedAt":"2026-11-23","author":"Noufal Madeeni","cat":13,"copies":1,"lang":"ml","maxAge":null,"minAge":15,"note":"","shelf":"","title":"Aqeedathu Thawheed","verify":false},"b157":{"addedAt":"2026-11-23","author":"Swalahuddeen Swalahi","cat":13,"copies":1,"lang":"ml","maxAge":null,"minAge":15,"note":"","shelf":"","title":"Oru Nimisham Orayiram Anugrahangal","verify":false},"b158":{"addedAt":"2026-11-23","author":"Sheikh Muhammad Salih al-Munajjid","cat":13,"copies":1,"lang":"en","maxAge":null,"minAge":16,"note":"","shelf":"","title":"Means of Steadfastness in Islam","verify":false},"b159":{"addedAt":"2026-11-23","author":"Sayyid Ahmad Urooj Qadri","cat":13,"copies":1,"lang":"ml","maxAge":null,"minAge":18,"note":"","shelf":"","title":"Islamika Soofisam","verify":false},"b160":{"addedAt":"2026-11-23","author":"Dr. Muhammad ibn Abdul Rahman al-Arifi","cat":14,"copies":1,"lang":"en","maxAge":null,"minAge":16,"note":"","shelf":"","title":"Enjoy Your Life","verify":false},"b161":{"addedAt":"2026-11-23","author":"Proface","cat":14,"copies":1,"lang":"ml","maxAge":null,"minAge":16,"note":"","shelf":"","title":"Yukthichinthayiloode Srashtavilekku","verify":true},"b162":{"addedAt":"2026-11-23","author":"Dr. M. Usman","cat":14,"copies":1,"lang":"ml","maxAge":null,"minAge":16,"note":"","shelf":"","title":"Manushyante Yadhartha Shathru","verify":false},"b163":{"addedAt":"2026-11-23","author":"","cat":14,"copies":1,"lang":"en","maxAge":null,"minAge":16,"note":"","shelf":"","title":"What Is the Purpose of Our Life?","verify":true},"b164":{"addedAt":"2026-11-23","author":"Dawa Books","cat":14,"copies":1,"lang":"ml","maxAge":null,"minAge":18,"note":"","shelf":"","title":"Joli Oru Amanath","verify":false},"b165":{"addedAt":"2026-11-23","author":"Sheikh Muhammad Salih al-Munajjid","cat":14,"copies":1,"lang":"ml","maxAge":null,"minAge":18,"note":"","shelf":"","title":"Islamika Bhavanam","verify":false},"b166":{"addedAt":"2026-11-23","author":"Muhammad al-Jibaly","cat":14,"copies":1,"lang":"en","maxAge":null,"minAge":18,"note":"","shelf":"","title":"The Quest for Love and Intimacy","verify":false},"b167":{"addedAt":"2026-11-23","author":"Ibrahim ibn Saaleh al-Mahmood","cat":14,"copies":1,"lang":"en","maxAge":null,"minAge":18,"note":"","shelf":"","title":"Winning the Heart of Your Wife","verify":false},"b168":{"addedAt":"2026-11-23","author":"P.N. Abdurahman Abdul Latheef","cat":14,"copies":1,"lang":"ml","maxAge":null,"minAge":18,"note":"","shelf":"","title":"Insurance","verify":false}},"members":{"m1":{"birthYear":null,"color":"#2f6f5e","goal":12,"name":"Geoffrin","order":1},"m2":{"birthYear":null,"color":"#3d5a98","goal":12,"name":"Jasar","order":2},"m3":{"birthYear":2012,"color":"#8e44ad","goal":20,"name":"Sarah","order":3},"m4":{"birthYear":2017,"color":"#c2621a","goal":25,"name":"Norah","order":4},"m5":{"birthYear":2023,"color":"#c23a6b","goal":50,"name":"Hawwa","order":5}},"wishlist":{"w01":{"author":"Rod Campbell","cat":0,"forMember":"m5","lang":"en","maxAge":4,"minAge":1,"reason":"Lift-the-flap classic; great for her age.","status":"idea","title":"Dear Zoo"},"w02":{"author":"Eric Carle","cat":0,"forMember":"m5","lang":"en","maxAge":5,"minAge":2,"reason":"Counting, days of the week and food in one much-loved book.","status":"idea","title":"The Very Hungry Caterpillar"},"w03":{"author":"Michael Rosen, ill. Helen Oxenbury","cat":0,"forMember":"m5","lang":"en","maxAge":6,"minAge":2,"reason":"Repetitive, rhythmic read-aloud she can join in with.","status":"idea","title":"We're Going on a Bear Hunt"},"w04":{"author":"Martin Waddell, ill. Patrick Benson","cat":0,"forMember":"m5","lang":"en","maxAge":5,"minAge":2,"reason":"Gentle story about Mummy always coming back.","status":"idea","title":"Owl Babies"},"w05":{"author":"Hena Khan, ill. Aaliya Jaleel","cat":9,"forMember":"m5","lang":"en","maxAge":7,"minAge":3,"reason":"A girl and the women in her family; Hawwa will see herself in it.","status":"idea","title":"Under My Hijab"},"w06":{"author":"Hena Khan, ill. Mehrdokht Amini","cat":9,"forMember":"m5","lang":"en","maxAge":7,"minAge":3,"reason":"Learn colours through Muslim everyday life.","status":"idea","title":"Golden Domes and Silver Lanterns: A Muslim Book of Colors"},"w07":{"author":"Saniyasnain Khan (Goodword)","cat":9,"forMember":"m5","lang":"en","maxAge":7,"minAge":3,"reason":"Short, illustrated Quran stories for bedtime.","status":"idea","title":"My First Quran Storybook"},"w08":{"author":"Kunjunni Mash","cat":0,"forMember":"m5","lang":"ml","maxAge":8,"minAge":2,"reason":"Hawwa has no Malayalam books yet; these tiny poems are perfect to say aloud.","status":"idea","title":"Kunjunni Kavithakal"},"w09":{"author":"Zanib Mian","cat":3,"forMember":"m4","lang":"en","maxAge":10,"minAge":7,"reason":"Funny series with a Muslim family at its heart; good next step after Big Nate.","status":"idea","title":"Planet Omar: Accidental Trouble Magnet"},"w10":{"author":"R.J. Palacio","cat":3,"forMember":"m4","lang":"en","maxAge":12,"minAge":9,"reason":"About kindness and fitting in; great to discuss together.","status":"idea","title":"Wonder"},"w11":{"author":"Peter Brown","cat":3,"forMember":"m4","lang":"en","maxAge":11,"minAge":8,"reason":"Short chapters, nature and a big heart.","status":"idea","title":"The Wild Robot"},"w12":{"author":"Sudha Murty","cat":1,"forMember":"m4","lang":"en","maxAge":11,"minAge":7,"reason":"Indian setting, a story per chapter, gentle morals.","status":"idea","title":"Grandma's Bag of Stories"},"w13":{"author":"Roald Dahl","cat":3,"forMember":"m4","lang":"en","maxAge":12,"minAge":8,"reason":"She has one Dahl already; this is the one about a girl who loves books.","status":"idea","title":"Matilda"},"w14":{"author":"Ruskin Bond","cat":3,"forMember":"m4","lang":"en","maxAge":12,"minAge":8,"reason":"A short Indian classic about generosity.","status":"idea","title":"The Blue Umbrella"},"w15":{"author":"R.K. Narayan","cat":3,"forMember":"m4","lang":"en","maxAge":13,"minAge":9,"reason":"Follows on from Malgudi Adventures.","status":"idea","title":"Swami and Friends"},"w16":{"author":"Edited by S.K. Ali and Aisha Saeed","cat":1,"forMember":"m4","lang":"en","maxAge":13,"minAge":9,"reason":"Short stories about Eid by Muslim authors.","status":"idea","title":"Once Upon an Eid"},"w17":{"author":"Aisha Saeed","cat":3,"forMember":"m4","lang":"en","maxAge":13,"minAge":10,"reason":"A brave Pakistani girl who loves school; ready for it at 10.","status":"idea","title":"Amal Unbound"},"w18":{"author":"Kottarathil Sankunni","cat":1,"forMember":"m4","lang":"ml","maxAge":14,"minAge":9,"reason":"Kerala's own legends; builds Malayalam reading.","status":"idea","title":"Aithihyamala (children's edition)"},"w19":{"author":"Sumangala","cat":1,"forMember":"m4","lang":"ml","maxAge":12,"minAge":7,"reason":"Classic Malayalam children's stories.","status":"idea","title":"Mithayippothi"},"w20":{"author":"Saniyasnain Khan (Goodword)","cat":9,"forMember":"m4","lang":"en","maxAge":10,"minAge":6,"reason":"Seerah in bite-size bedtime stories.","status":"idea","title":"Goodnight Stories from the Life of the Prophet Muhammad"},"w21":{"author":"A.P.J. Abdul Kalam with Arun Tiwari","cat":7,"forMember":"m3","lang":"en","maxAge":null,"minAge":12,"reason":"Inspiring autobiography; also available in Malayalam (Agnichirakukal).","status":"idea","title":"Wings of Fire"},"w22":{"author":"Malala Yousafzai with Patricia McCormick","cat":7,"forMember":"m3","lang":"en","maxAge":null,"minAge":11,"reason":"A young Muslim woman standing up for education.","status":"idea","title":"I Am Malala (Young Readers Edition)"},"w23":{"author":"Harper Lee","cat":4,"forMember":"m3","lang":"en","maxAge":null,"minAge":14,"reason":"Modern classic on justice; often studied for IGCSE English.","status":"idea","title":"To Kill a Mockingbird"},"w24":{"author":"George Orwell","cat":4,"forMember":"m3","lang":"en","maxAge":null,"minAge":13,"reason":"Short, sharp and great for discussion.","status":"idea","title":"Animal Farm"},"w25":{"author":"J.R.R. Tolkien","cat":4,"forMember":"m3","lang":"en","maxAge":null,"minAge":11,"reason":"Adventure classic to follow Harry Potter.","status":"idea","title":"The Hobbit"},"w26":{"author":"Linda Sue Park","cat":3,"forMember":"m3","lang":"en","maxAge":null,"minAge":11,"reason":"True-story-based novel set in Sudan; quick but powerful.","status":"idea","title":"A Long Walk to Water"},"w27":{"author":"Anne Frank","cat":7,"forMember":"m3","lang":"en","maxAge":null,"minAge":13,"reason":"Written by a girl close to Sarah's age.","status":"idea","title":"The Diary of a Young Girl"},"w28":{"author":"Randa Abdel-Fattah","cat":5,"forMember":"m3","lang":"en","maxAge":null,"minAge":13,"reason":"A teen who decides to wear hijab. Has school-crush themes, so you may want to read it first.","status":"idea","title":"Does My Head Look Big in This?"},"w29":{"author":"Vaikom Muhammad Basheer","cat":5,"forMember":"m3","lang":"ml","maxAge":null,"minAge":13,"reason":"Basheer is the best way into Malayalam literature, and very funny.","status":"idea","title":"Pathummayude Aadu"},"w30":{"author":"Vaikom Muhammad Basheer","cat":5,"forMember":"m3","lang":"ml","maxAge":null,"minAge":14,"reason":"A short Malayalam classic; a sad ending.","status":"idea","title":"Balyakalasakhi"},"w31":{"author":"Yasmin Mogahed","cat":13,"forMember":"m3","lang":"en","maxAge":null,"minAge":15,"reason":"Short reflections on faith; popular with Muslim teens.","status":"idea","title":"Reclaim Your Heart"},"w32":{"author":"Safiur Rahman Mubarakpuri","cat":11,"forMember":"","lang":"en","maxAge":null,"minAge":13,"reason":"The shelf has no full Seerah yet. This is the standard one (Malayalam edition available).","status":"idea","title":"The Sealed Nectar (Ar-Raheeq Al-Makhtum)"},"w33":{"author":"Ibn Kathir","cat":12,"forMember":"","lang":"en","maxAge":null,"minAge":12,"reason":"Continues the kids' Story of Adam and Story of Nuh at an older level.","status":"idea","title":"Stories of the Prophets"},"w34":{"author":"Aaidh ibn Abdullah al-Qarni","cat":13,"forMember":"","lang":"en","maxAge":null,"minAge":15,"reason":"For Sarah and the parents; short chapters to dip into.","status":"idea","title":"Don't Be Sad (La Tahzan)"}},"reads":{},"loans":{}};
+  let data;
+  try{ data=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+  if(!data||!data.books) data=JSON.parse(JSON.stringify(SEED));
+  const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){ alert("Couldn't save: browser storage is full or blocked."); } };
+  save();
+  const listeners={};
+  const snap=name=>{ const c=data[name]||{}; return {docs:Object.keys(c).map(id=>({id,exists:true,data:()=>c[id],metadata:{fromCache:false,hasPendingWrites:false}})),
+    metadata:{fromCache:false,hasPendingWrites:false}}; };
+  const notify=name=>(listeners[name]||[]).forEach(fn=>setTimeout(()=>fn(snap(name)),0));
+  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const merge=(a,b)=>{ const o={...a}; for(const k in b){ o[k]=(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])&&o[k]&&typeof o[k]==="object")?merge(o[k],b[k]):b[k]; } return o; };
+  function doc(name,id){ return { id,
+    async get(){ const v=(data[name]||{})[id]; return {id,exists:!!v,data:()=>v}; },
+    async set(v){ (data[name]=data[name]||{})[id]=JSON.parse(JSON.stringify(v)); save(); notify(name); },
+    async update(v){ const c=data[name]||{}; if(!c[id]) throw {code:"invalid_argument",message:"missing"}; c[id]=merge(c[id],JSON.parse(JSON.stringify(v))); save(); notify(name); },
+    async delete(){ if(data[name]) delete data[name][id]; save(); notify(name); } }; }
+  const db={ collection(name){ return {
+    doc:id=>doc(name,id||uid()),
+    async add(v){ const d=doc(name,uid()); await d.set(v); return d; },
+    onSnapshot(fn){ (listeners[name]=listeners[name]||[]).push(fn); setTimeout(()=>fn(snap(name)),0); return ()=>{listeners[name]=listeners[name].filter(f=>f!==fn);}; } }; } };
+  window.claude={ use: async n => n==="db"?db : n==="user"?{can:async()=>true,isOwner:async()=>true} : null };
+
+  /* Backup controls for the local copy */
+  window.addEventListener("DOMContentLoaded",()=>{
+    const bar=document.createElement("div");
+    bar.style.cssText="max-width:1440px;margin:0 auto 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:600 13px Nunito,system-ui,sans-serif;color:#6b6278";
+    bar.innerHTML='<span style="flex:1">Local copy: saved in this browser only, not shared with the family page online.</span>'+
+      '<button id="lx" style="border:0;border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer;background:#fbf8f4">Download backup</button>'+
+      '<label style="border-radius:99px;padding:6px 14px;cursor:pointer;background:#fbf8f4">Restore backup<input id="li" type="file" accept=".json" hidden></label>';
+    document.querySelector(".wrap").prepend(bar);
+    document.getElementById("lx").onclick=()=>{ const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));
+      a.download="family-library-backup-"+new Date().toISOString().slice(0,10)+".json"; a.click(); };
+    document.getElementById("li").onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{
+      try{ const d=JSON.parse(t); if(!d.books) throw 0; if(confirm("Replace everything in this local copy with the backup?")){ data=d; save(); location.reload(); } }
+      catch(_){ alert("That file isn't a library backup."); } }); };
+  });
+})();
+</script>
+<title>Our Family Library</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=DM+Serif+Display&display=swap">
+<style>
+/* Layout: a soft beige frame holding one rounded cream panel: icon rail | bookstore-style main | librarian chat. Rail becomes a bottom bar on phones. */
+:root{
+  --frame:#dccfc2; --panel:#fbf8f4; --card:#f3eee7; --card2:#ebe4da; --ink:#3a3450; --muted:#8a8297; --line:#e7dfd4;
+  --purple:#8c80d8; --purple-ink:#ffffff; --purple-soft:#e8e4fa; --coral:#e15a4f; --coral-soft:#fbe2de; --gold:#e9b949;
+  --green:#5b9f72; --blue:#41689e; --paper:#fffaf0; --shadow:0 8px 24px rgba(80,60,40,.10);
+  --head:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif; --body:"Nunito",ui-rounded,system-ui,-apple-system,sans-serif;
+  --serif:"DM Serif Display",Georgia,"Times New Roman",serif;
+  --rainbow:linear-gradient(100deg,#e15a4f 0%,#e9b949 35%,#5b9f72 65%,#8c80d8 100%);
+}
+:root,:root[data-theme="dark"]{color-scheme:light} /* always light, whatever the device setting */
+*{box-sizing:border-box}
+body{background:var(--frame);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.wrap{padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:1440px;margin:0 auto;background:var(--panel);border-radius:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:84px minmax(0,1fr);min-height:calc(100vh - 32px)}
+@media (min-width:1250px){.app{grid-template-columns:84px minmax(0,1fr) 350px}}
+
+/* Rail */
+.rail{background:var(--card);border-radius:28px 0 0 28px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0;position:sticky;top:16px;height:calc(100vh - 32px);max-height:900px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--panel);display:grid;place-items:center;margin-bottom:22px;color:var(--coral)}
+.rail a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--panel);text-decoration:none;position:relative}
+.rail a.on{background:var(--purple);color:var(--purple-ink)}
+.rail a:hover{color:var(--ink)}
+.rail a.on:hover{color:var(--purple-ink)}
+.rail .tip{position:absolute;left:56px;background:var(--ink);color:var(--panel);font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.rail a:hover .tip,.rail a:focus-visible .tip{opacity:1}
+.rail .grow{flex:1}
+.addpill{width:46px;border:0;border-radius:24px;background:var(--blue);color:#fff;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer}
+.addpill span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:13px;letter-spacing:.04em}
+.addpill .bell{width:30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#4a3510}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+main{padding:26px 28px 40px;min-width:0}
+aside{border-left:1px solid var(--line);padding:22px 20px;display:none;flex-direction:column;gap:14px;position:sticky;top:16px;height:calc(100vh - 32px);max-height:900px;min-width:0}
+@media (min-width:1250px){aside{display:flex}}
+
+/* Phones & tablets */
+@media (max-width:1249px){ body[data-view="ask"] aside{display:flex;position:static;height:auto;max-height:none;border-left:0;min-height:70vh} body[data-view="ask"] main{display:none} }
+@media (max-width:760px){
+  .wrap{padding-block:0}
+  .app{grid-template-columns:minmax(0,1fr);border-radius:0;min-height:100vh;box-shadow:none;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .rail{position:fixed;inset:auto 0 0 0;top:auto;height:auto;max-height:none;flex-direction:row;justify-content:space-around;border-radius:22px 22px 0 0;z-index:8;gap:0;
+    padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  .rail .logo,.rail .grow,.addpill,.rail .tip{display:none}
+  .rail a{width:42px;height:42px}
+  main{padding:18px 16px 30px}
+  aside{padding:18px 16px}
+}
+
+/* Top bar */
+.topbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:99px;padding:6px 6px 6px 18px;min-width:0}
+.search input{flex:1;border:0;background:transparent;font:inherit;color:var(--ink);padding:8px 0;min-width:0;outline:none}
+.search:focus-within{outline:2px solid var(--purple);outline-offset:2px}
+.rainbow{border:0;border-radius:99px;background:var(--rainbow);color:#fff;font-weight:800;padding:10px 26px;cursor:pointer;text-shadow:0 1px 1px rgba(0,0,0,.2)}
+.round{width:46px;height:46px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--coral);position:relative;flex:none}
+.round:hover{background:var(--card2)}
+.round .dot{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--coral);border:2px solid var(--card)}
+
+/* Category strip */
+.cats{display:flex;gap:18px;overflow-x:auto;padding:22px 2px 6px;scrollbar-width:thin}
+.cat{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;width:64px;color:var(--muted);font-size:12px;font-weight:700}
+.cat.on{color:var(--ink)}
+.cat.on .mini{transform:translateY(-3px);box-shadow:0 6px 0 -3px var(--purple)}
+.mini{width:30px;height:38px;border-radius:3px 6px 6px 3px;background:var(--c);position:relative;box-shadow:inset 4px 0 0 rgba(0,0,0,.18);transition:transform .15s}
+.mini::before{content:"";position:absolute;left:8px;right:5px;top:12px;height:8px;border-radius:2px;background:rgba(255,255,255,.75)}
+.mini::after{content:"";position:absolute;left:3px;right:2px;bottom:-4px;height:5px;background:var(--paper);border:1.5px solid var(--c2);border-top:0;border-radius:0 0 3px 3px}
+.mini.all{background:transparent;box-shadow:none}
+.mini.all i{position:absolute;left:0;width:30px;height:9px;border-radius:3px}
+.cat-label{max-width:64px;text-align:center;line-height:1.15}
+
+/* Sections */
+.sechead{display:flex;align-items:center;gap:10px;margin:26px 0 14px}
+.sechead h2{font-size:19px;flex:1}
+.sechead small{font-family:var(--body);color:var(--muted);font-weight:600;font-size:13px}
+.pill{border:0;border-radius:99px;background:var(--card);padding:8px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+.pill:hover{background:var(--card2)}
+.arrow{width:36px;height:36px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;cursor:pointer}
+.arrow svg{width:18px;height:18px}
+
+/* Book tiles & covers */
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:138px;gap:22px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:26px 22px}
+.tile{border:0;background:transparent;text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column;gap:6px;scroll-snap-align:start;min-width:0}
+.tile:hover .cover{transform:translateY(-3px) rotate(-1deg)}
+.book{position:relative;padding-bottom:9px}
+.cover{position:relative;aspect-ratio:3/4.1;background:var(--c);border-radius:4px 10px 8px 4px;box-shadow:inset 7px 0 0 rgba(0,0,0,.16),inset 9px 0 0 rgba(255,255,255,.12);
+  color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 10px 14px 16px;text-align:center;overflow:hidden;transition:transform .2s}
+.cover .ct{font-family:var(--serif);font-size:14px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.cover .ct.ml{text-transform:none}
+.cover svg{width:44%;height:auto;opacity:.9;flex:none}
+.cover .ca{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pages{position:absolute;left:6px;right:3px;bottom:2px;height:11px;background:var(--paper);border:2px solid var(--c2);border-top:0;border-radius:0 0 6px 4px;z-index:-1}
+.book{isolation:isolate}
+.ribbon{position:absolute;right:16%;bottom:-6px;width:13px;height:22px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.tt{font-weight:800;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px}
+.ta{color:var(--coral);font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flags{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.av{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff;flex:none}
+.av.want{opacity:.45}
+.av.reading{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--gold)}
+.tag{font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--card);color:var(--muted);white-space:nowrap}
+.tag.warn{background:#fdf0d4;color:#8a5a00}
+.tag.bad{background:var(--coral-soft);color:var(--coral)}
+.tag.ok{background:var(--purple-soft);color:var(--purple)}
+
+/* Banner */
+.banner{background:var(--card);border-radius:24px;padding:24px;display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center;margin-top:20px}
+.stack{position:relative;height:190px}
+.stack i{position:absolute;left:var(--x);bottom:var(--y);width:var(--w);height:26px;border-radius:6px 12px 12px 6px;background:var(--c);box-shadow:inset 0 -5px 0 rgba(0,0,0,.14)}
+.stack i::after{content:"";position:absolute;right:12px;top:0;bottom:0;width:8px;background:var(--paper);border-radius:0 6px 6px 0}
+.stack b{position:absolute;left:62%;bottom:178px;width:14px;height:26px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.banner h2{font-size:24px;line-height:1.2}
+.banner p{color:var(--muted);margin:8px 0 16px;font-size:14px}
+.coralbtn{border:0;border-radius:99px;background:var(--coral);color:#fff;font-weight:800;padding:10px 22px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.picks{display:flex;flex-direction:column;gap:10px}
+.pick{display:flex;gap:12px;align-items:center;background:var(--panel);border-radius:16px;padding:10px 12px;border:0;cursor:pointer;text-align:left;width:100%}
+.pick .big{width:42px;height:42px;font-size:16px}
+.pick strong{display:block;font-size:14px}
+.pick span.s{font-size:12.5px;color:var(--muted)}
+@media (max-width:1000px){.banner{grid-template-columns:1fr}.stack{display:none}}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid transparent;border-radius:12px;padding:8px 12px;min-width:0}
+select:hover{background:var(--card2)}
+.check{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;background:var(--card);border-radius:99px;padding:6px 12px}
+.check input{width:auto;accent-color:var(--purple)}
+.empty{background:var(--card);border-radius:20px;padding:26px;text-align:center;color:var(--muted)}
+.muted{color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+
+/* People & stats */
+.who-switch{display:flex;gap:14px;flex-wrap:wrap}
+.who-switch button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-weight:700;font-size:13px;color:var(--muted)}
+.who-switch .av{width:52px;height:52px;font-size:20px;transition:transform .15s}
+.who-switch button.on{color:var(--ink)}
+.who-switch button.on .av{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--purple);transform:scale(1.04)}
+.hint{background:var(--purple-soft);border-radius:16px;padding:12px 16px;font-size:14px;margin-top:16px}
+.warnbar{background:var(--coral-soft);color:var(--coral);border-radius:16px;padding:10px 16px;font-size:14px;font-weight:600;margin-bottom:14px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.person{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.person .nm{display:flex;gap:10px;align-items:center}
+.person .av{width:40px;height:40px;font-size:16px}
+.num{font-family:var(--head);font-size:32px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.meter{height:10px;background:var(--panel);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px}
+.badges{display:flex;gap:4px;flex-wrap:wrap}
+.badge{font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 9px;background:var(--gold);color:#4a3510}
+.chart{background:var(--card);border-radius:22px;padding:18px}
+.cols{display:flex;gap:8px;align-items:flex-end;height:140px}
+.col{flex:1;height:100%;display:flex;flex-direction:column-reverse;min-width:0;gap:2px}
+.col i{display:block;border-radius:6px}
+.mlabels{display:flex;gap:8px;margin-top:6px}.mlabels span{flex:1;text-align:center;font-size:11.5px;color:var(--muted);font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:10px;height:10px;border-radius:50%}
+.tablewrap{overflow-x:auto;background:var(--card);border-radius:20px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800}
+tr:last-child td{border-bottom:0}
+.stars{color:var(--gold);letter-spacing:1px}
+.wcard{background:var(--card);border-radius:20px;padding:14px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:start}
+.wcard .cover{padding:6px 5px 8px 10px}.wcard .ct{font-size:8.5px;-webkit-line-clamp:3}.wcard .ca{display:none}.wcard .cover svg{width:38%}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sbtn{border:0;border-radius:99px;padding:6px 12px;font-weight:800;font-size:12.5px;cursor:pointer;background:var(--panel)}
+.sbtn.p{background:var(--purple);color:var(--purple-ink)}
+.sbtn.c{background:var(--coral);color:#fff}
+
+/* Chat */
+.chat-head{display:flex;align-items:center;justify-content:space-between}
+.chat-head h2{font-size:20px}
+.infocard{background:var(--card);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.infocard strong{display:block;font-size:13.5px}
+.infocard span{font-size:12.5px;color:var(--muted)}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px;min-height:160px}
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--purple);color:var(--purple-ink);border-bottom-right-radius:6px}
+.msg.bot{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px}
+.msg .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.msg .minis .tile .cover{padding:6px 5px 8px 9px}
+.msg .minis .ct{font-size:9px;-webkit-line-clamp:3}
+.msg .minis .ca{display:none}
+.msg .minis .cover svg{width:36%}
+.msg .minis .tt{font-size:11.5px}
+.sugs{display:flex;flex-wrap:wrap;gap:6px}
+.sugs button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.composer{display:flex;gap:8px;align-items:center}
+.composer input{flex:1;border-radius:99px;padding:12px 16px;background:var(--card)}
+.composer .send{width:46px;height:46px;border-radius:50%;border:0;background:var(--coral);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.composer .send:disabled{opacity:.5}
+
+/* Dialogs */
+dialog{border:0;border-radius:26px;padding:0;width:min(600px,94vw);max-height:90vh;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(40,30,50,.45)}
+.dlg{padding:22px;display:flex;flex-direction:column;gap:12px}
+.dlg h2{font-size:21px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%}
+textarea{min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{border:0;border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--purple);color:var(--purple-ink)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.bad{background:var(--coral-soft);color:var(--coral)}
+.btn:disabled{opacity:.5;cursor:default}
+.detail-top{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:start}
+.readers{display:flex;flex-direction:column;gap:6px}
+.reader{display:flex;gap:10px;align-items:center;border:0;background:var(--card);border-radius:14px;padding:8px 12px;cursor:pointer;text-align:left}
+.reader .av{width:30px;height:30px;font-size:13px}
+.reader strong{flex:1}
+.reader > span:last-child{font-size:13px;color:var(--muted)}
+.scan-list{display:flex;flex-direction:column;gap:8px;max-height:48vh;overflow:auto}
+.scan-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border-radius:14px;padding:10px}
+.scan-row input,.scan-row select{background:var(--panel);width:100%}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--panel);padding:10px 18px;border-radius:99px;font-size:14px;font-weight:700;z-index:20;max-width:90vw}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--purple);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.tile:hover .cover{transform:none}.row{scroll-behavior:auto}}
+@media (max-width:520px){.two{grid-template-columns:1fr}.detail-top{grid-template-columns:96px minmax(0,1fr)}.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:20px 14px}.cover .ct{font-size:12px}}
+</style>
+
+<div class="wrap"><div class="app">
+  <nav class="rail" id="rail" aria-label="Sections">
+    <div class="logo" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4v16H5zM11 4h4v16h-4zM17 5l3-1 2.5 15.5-3 1z"/></svg></div>
+    <a href="#shelf" data-v="shelf" aria-label="Shelf"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="tip">Shelf</span></a>
+    <a href="#reading" data-v="reading" aria-label="My reading"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="tip">My reading</span></a>
+    <a href="#family" data-v="family" aria-label="Family"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span class="tip">Family progress</span></a>
+    <a href="#wishlist" data-v="wishlist" aria-label="Wishlist"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="tip">Wishlist</span></a>
+    <a href="#lending" data-v="lending" aria-label="Lending"><svg class="i" viewBox="0 0 24 24"><path d="M7 6l10 6-10 6z"/></svg><span class="tip">Lending</span></a>
+    <a href="#people" data-v="people" aria-label="People"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg><span class="tip">People</span></a>
+    <a href="#ask" data-v="ask" aria-label="Ask the librarian" class="askrail"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="tip">Ask the librarian</span></a>
+    <div class="grow"></div>
+    <button class="addpill" data-act="add" aria-label="Add a book"><span class="bell"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 5v14M5 12h14"/></svg></span><span>add a book</span></button>
+  </nav>
+  <main id="app"><div class="empty"><span class="spin"></span>Opening the family library…</div></main>
+  <aside id="chat" aria-label="Family librarian"></aside>
+</div></div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const CATS=[["Picture","Picture books & early readers"],["Stories","Story collections & moral stories"],["Activity","Activity, craft & fun learning"],["Fiction","Children's fiction & chapter books"],["Classics","Classics"],["Teen & adult","Adult & young-adult fiction"],["Reference","Reference & exam prep"],["Biography","Biographies & history"],["Self-help","Self-help & personal development"],["Kids' Islamic","Islamic books for children"],["Quran","Quran study & Arabic"],["Hadith","Hadith & the Prophet ﷺ"],["History","Companions & Islamic history"],["Belief","Belief, worship & spirituality"],["Family life","Islamic thought, life & family"]];
+// Cover colours: [cover, edge, text]
+const CC=[["#e0574f","#b8423b","#fff6ea"],["#e9b949","#c09431","#4a3510"],["#5b9f72","#447d57","#fdf6e7"],["#8c80d8","#6b5fb8","#fff8ee"],["#41689e","#2f4f7c","#fdf3e2"],["#9c5a8a","#7a426b","#fff3ea"],["#3f8f93","#2c6e72","#fff6e8"],["#d9834a","#b16533","#fff6ea"],["#a99ee6","#8a7fd0","#2e2850"],["#6aae7e","#4e8d62","#fffaf0"],["#2f7a5c","#205a43","#f4e7c5"],["#3a8a8e","#2a6a6d","#f6ead0"],["#35598e","#26446f","#f2e3c2"],["#7b6cc9","#5d4fa8","#fff3e6"],["#c9564c","#a5423a","#fff1e4"]];
+const EMB={
+  sun:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="20" r="7"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M8.7 8.7l3.5 3.5M27.8 27.8l3.5 3.5M8.7 31.3l3.5-3.5M27.8 12.2l3.5-3.5"/></svg>`,
+  star:`<svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 5l4.3 9.6 10.4 1-7.9 7 2.4 10.3L20 27.6l-9.2 5.3 2.4-10.3-7.9-7 10.4-1z"/></svg>`,
+  leaf:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 32C8 16 18 8 33 7c0 15-9 25-25 25z"/><path d="M8 32L24 16"/></svg>`,
+  hand:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22V9a2 2 0 0 1 4 0v10M18 18V7a2 2 0 0 1 4 0v11M22 18V9a2 2 0 0 1 4 0v12M26 20v-6a2 2 0 0 1 4 0v9c0 6-4 10-10 10s-9-3-11-8l-2-6a2 2 0 0 1 3.6-1.6L14 22"/></svg>`,
+  eye:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z"/><circle cx="20" cy="20" r="5" fill="currentColor"/></svg>`,
+  moon:`<svg viewBox="0 0 40 40" fill="currentColor"><path d="M25 6a14 14 0 1 0 9 22A12 12 0 0 1 25 6z"/><path d="M30 10l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z"/></svg>`,
+  lamp:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 4v4M13 14c0-4 3-6 7-6s7 2 7 6v4c0 5-3 8-7 8s-7-3-7-8z"/><path d="M15 30h10M17 34h6"/></svg>`,
+  feather:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 32C12 18 20 9 33 7c-1 12-9 21-21 23"/><path d="M10 32l13-15M16 24h7M14 28h5"/></svg>`
+};
+const CAT_EMB=["sun","star","leaf","feather","eye","hand","lamp","feather","sun","moon","moon","lamp","star","moon","leaf"];
+const LANGS={en:"English",ml:"Malayalam",ar:"Arabic"};
+const STATUS={want:"Wants to read",reading:"Reading now",done:"Finished"};
+const WSTATUS={idea:"Idea",ordered:"Ordered",got:"Got it"};
+const YEAR=new Date().getFullYear();
+const BADGES=[[1,"First book"],[5,"5 books"],[10,"10 books"],[25,"25 books"],[50,"50 books"],[100,"100 books"]];
+const ICON={search:`<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`,
+  camera:`<svg class="i" viewBox="0 0 24 24"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`,
+  plus:`<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>`,
+  left:`<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>`, right:`<svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>`,
+  send:`<svg class="i" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg>`, eye:`<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`};
+
+const S={books:new Map(),reads:new Map(),loans:new Map(),members:[],wish:new Map(),ready:{},stale:false,canWrite:true,
+  view:"shelf",me:null,f:{q:"",cat:"",lang:"",who:"",unread:false,verify:false,lent:false},chat:[],chatBusy:false};
+let DB=null,SAMPLE=null,IMG=null;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const ageOf=m=>m?.birthYear?YEAR-m.birthYear:null;
+const ageLabel=b=>b.minAge==null?"":(b.maxAge==null?`${b.minAge}+`:`${b.minAge}–${b.maxAge}`);
+const member=id=>S.members.find(m=>m.id===id);
+const readOf=(bid,mid)=>S.reads.get(`${bid}__${mid}`);
+const activeLoan=bid=>[...S.loans.entries()].map(([id,l])=>({id,...l})).find(l=>l.bookId===bid&&!l.returned);
+const norm=t=>String(t||"").toLowerCase().replace(/^(the|a|an)\s+/,"").replace(/[^a-z0-9ഀ-ൿ]+/g,"");
+const initial=m=>esc((m?.name||"?").trim()[0]?.toUpperCase()||"?");
+// A book suits a reader once they reach its minimum age; there is no upper limit (older readers can enjoy younger books).
+function suits(b,m){const a=ageOf(m); if(a==null||b.minAge==null) return true; return a>=b.minAge;}
+function stars(n){return n?`<span class="stars" aria-label="${n} of 5">${"★".repeat(n)}${"☆".repeat(5-n)}</span>`:"";}
+function toast(msg){const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,3200);}
+function hash(s){let h=2166136261; for(const c of String(s)){h^=c.charCodeAt(0); h=Math.imul(h,16777619);} return h>>>0;}
+function avatar(m,cls=""){return `<span class="av ${cls}" style="background:${esc(m?.color||"#999")}" title="${esc(m?.name)}">${initial(m)}</span>`;}
+
+/* ---------- Covers ---------- */
+function coverHTML(b){
+  const cc=CC[b.cat]||CC[0], emb=EMB[CAT_EMB[b.cat]||"star"];
+  const auth=(b.author||"").split(/[,(]/)[0].trim();
+  return `<div class="book" style="--c:${cc[0]};--c2:${cc[1]};--t:${cc[2]}">
+    <div class="cover"><div class="ct ${b.lang==="ml"?"ml":""}">${esc(b.title)}</div>${emb}<div class="ca">${esc(auth)}</div></div>
+    <div class="pages"></div><i class="ribbon"></i></div>`;
+}
+function tile(id){
+  const b=S.books.get(id); if(!b) return "";
+  const loan=activeLoan(id);
+  const avs=S.members.map(m=>{const r=readOf(id,m.id); return r?avatar(m,r.status):"";}).join("");
+  return `<button class="tile" data-act="open" data-b="${id}" aria-label="${esc(b.title)}">
+    ${coverHTML(b)}
+    <div class="tt">${esc(b.title)}</div>
+    <div class="ta">${esc(b.author||LANGS[b.lang]||"")}</div>
+    <div class="flags">${avs}${loan?`<span class="tag bad">Lent</span>`:""}${b.verify?`<span class="tag warn">Check</span>`:""}</div>
+  </button>`;
+}
+
+/* ---------- Data ---------- */
+async function write(fn,okMsg){
+  if(!DB||!S.canWrite){toast("This view is read-only."); return false;}
+  try{await fn(); if(okMsg) toast(okMsg); return true;}
+  catch(e){
+    if(e?.code==="invalid_argument"){S.canWrite=false; toast("You can look but not change things. Ask Geoffrin to make you a Contributor."); schedule();}
+    else if(e?.code==="quota_exceeded") toast("The library database is full. Remove some old entries first.");
+    else toast("Couldn't save just now. Check your connection and try again.");
+    return false;
+  }
+}
+const col=n=>DB.collection(n);
+async function boot(){
+  DB=await claude.use("db");
+  if(!DB){$("#app").innerHTML=`<div class="empty">Sign in to claude.ai and open this page there to see the family library.</div>`; renderChat(); return;}
+  claude.use("user").then(async u=>{ if(!u) return; const c=await u.can("data.write"); if(c===false){S.canWrite=false; schedule();} });
+  claude.use("sample").then(async s=>{ if(!s) return; SAMPLE=s; try{const l=await s.limits(); IMG=l.images||null;}catch{} schedule(); renderChat(); });
+  const timer=setTimeout(()=>{S.stale=true; schedule();},10000);
+  const sub=(name,apply)=>col(name).onSnapshot(snap=>{apply(snap); S.ready[name]=true; if(!snap.metadata.fromCache){clearTimeout(timer); S.stale=false;} schedule();},
+    ()=>{S.ready[name]=true; S.stale=true; schedule();});
+  sub("books",s=>S.books=new Map(s.docs.map(d=>[d.id,d.data()])));
+  sub("reads",s=>S.reads=new Map(s.docs.map(d=>[d.id,d.data()])));
+  sub("loans",s=>S.loans=new Map(s.docs.map(d=>[d.id,d.data()])));
+  sub("wishlist",s=>S.wish=new Map(s.docs.map(d=>[d.id,d.data()])));
+  sub("members",s=>{S.members=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order??9)-(b.order??9)); if(!S.me||!member(S.me)) S.me=S.members.find(m=>ageOf(m)!=null)?.id||S.members[0]?.id; renderChat();});
+}
+
+/* ---------- Routing ---------- */
+const VIEWS=["shelf","reading","family","wishlist","lending","people","ask"];
+function route(){const h=location.hash.slice(1); S.view=VIEWS.includes(h)?h:"shelf"; document.body.dataset.view=S.view;
+  document.querySelectorAll("#rail a").forEach(a=>a.classList.toggle("on",a.dataset.v===S.view));
+  if(S.view==="ask") setTimeout(()=>$("#chatIn")?.focus(),50);
+  render(); window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);
+let raf=0; function schedule(){cancelAnimationFrame(raf); raf=requestAnimationFrame(render);}
+function render(){
+  if(!DB) return;
+  if(!S.ready.books||!S.ready.members){$("#app").innerHTML=S.stale?`<div class="empty">The library can't be reached yet. It will appear as soon as the connection is back.</div>`:`<div class="empty"><span class="spin"></span>Opening the family library…</div>`; return;}
+  const a=document.activeElement, id=a&&$("#app").contains(a)?a.id:null, pos=a?.selectionStart;
+  const rowScroll=$("#nowRow")?.scrollLeft;
+  const banner=(S.stale?`<div class="warnbar">Showing saved data. It may be out of date until the connection returns.</div>`:"")+(!S.canWrite?`<div class="warnbar">You can browse, but changes are turned off for your account.</div>`:"");
+  const v=S.view==="ask"?"shelf":S.view;
+  ({shelf:vShelf,reading:vReading,family:vFamily,wishlist:vWish,lending:vLending,people:vPeople})[v](banner);
+  if(rowScroll&&$("#nowRow")) $("#nowRow").scrollLeft=rowScroll;
+  if(id){const el=document.getElementById(id); if(el){el.focus(); if(pos!=null&&el.setSelectionRange) try{el.setSelectionRange(pos,pos);}catch{}}}
+}
+function pageHead(title,sub){return `<div class="sechead" style="margin-top:0"><h2 style="font-size:26px">${title}</h2>${sub?`<small>${sub}</small>`:""}</div>`;}
+
+/* ---------- Shelf ---------- */
+function vShelf(banner){
+  const f=S.f, m=member(f.who);
+  const ids=[...S.books.keys()].filter(id=>{const b=S.books.get(id);
+    if(f.q){const q=f.q.toLowerCase(); if(!`${b.title} ${b.author} ${b.note} ${b.isbn||""}`.toLowerCase().includes(q)) return false;}
+    if(f.cat!==""&&b.cat!==+f.cat) return false;
+    if(f.lang&&b.lang!==f.lang) return false;
+    if(f.verify&&!b.verify) return false;
+    if(f.lent&&!activeLoan(id)) return false;
+    if(m){ if(!suits(b,m)) return false; if(f.unread&&readOf(id,m.id)?.status==="done") return false; }
+    return true;
+  }).sort((x,y)=>{const a=S.books.get(x),b=S.books.get(y); return a.cat-b.cat||(a.minAge??0)-(b.minAge??0)||a.title.localeCompare(b.title);});
+  const reading=[...new Set([...S.reads.values()].filter(r=>r.status==="reading"&&S.books.has(r.bookId)).map(r=>r.bookId))];
+  const recent=[...S.books.entries()].sort((a,b)=>(b[1].addedAt||"").localeCompare(a[1].addedAt||"")||hash(a[0]+today())-hash(b[0]+today())).slice(0,12).map(e=>e[0]);
+  const rowIds=reading.length?reading:recent;
+  const kids=S.members.filter(x=>ageOf(x)!=null);
+  const wishOpen=[...S.wish.values()].filter(w=>w.status!=="got").length;
+  const filtersOn=f.q||f.cat!==""||f.lang||f.who||f.verify||f.lent;
+  $("#app").innerHTML=banner+`
+    <div class="topbar">
+      <label class="search">${ICON.search}<input id="q" type="search" placeholder="Search for books, authors or ISBN" value="${esc(f.q)}" aria-label="Search"></label>
+      <button class="rainbow" data-act="dosearch">Search</button>
+      ${S.canWrite&&SAMPLE&&IMG?`<button class="round" data-act="photo" aria-label="Add from photo" title="Add from photo">${ICON.camera}<span class="dot"></span></button>`:""}
+      ${S.canWrite?`<button class="round" data-act="add" aria-label="Add a book" title="Add a book">${ICON.plus}</button>`:""}
+    </div>
+    <div class="cats" role="group" aria-label="Categories">
+      <button class="cat ${f.cat===""?"on":""}" data-act="cat" data-c=""><span class="mini all">${["#e0574f","#e9b949","#5b9f72","#8c80d8"].map((c,i)=>`<i style="bottom:${i*9.5}px;background:${c};left:${[2,0,3,1][i]}px"></i>`).join("")}</span><span class="cat-label">All</span></button>
+      ${CATS.map((c,i)=>`<button class="cat ${f.cat!==""&&+f.cat===i?"on":""}" data-act="cat" data-c="${i}" title="${esc(c[1])}"><span class="mini" style="--c:${CC[i][0]};--c2:${CC[i][1]}"></span><span class="cat-label">${esc(c[0])}</span></button>`).join("")}
+    </div>
+    ${!filtersOn?`
+    <div class="sechead"><h2>${reading.length?"Reading now in our house":"Fresh on the shelf"}</h2>
+      <button class="arrow" data-act="scroll" data-d="-1" aria-label="Scroll left">${ICON.left}</button><button class="arrow" data-act="scroll" data-d="1" aria-label="Scroll right">${ICON.right}</button></div>
+    <div class="row" id="nowRow">${rowIds.map(tile).join("")}</div>
+    <section class="banner">
+      <div class="stack" aria-hidden="true">${[["#e0574f",150,0,22],["#41689e",160,26,6],["#8c80d8",140,52,26],["#5b9f72",165,78,4],["#e9b949",145,104,18],["#e0574f",155,130,10],["#a99ee6",135,156,24]].map(([c,w,y,x])=>`<i style="--c:${c};--w:${w}px;--y:${y}px;--x:${x}px"></i>`).join("")}<b></b></div>
+      <div><h2>${S.books.size} books on our shelf, ${wishOpen} on the wishlist</h2>
+        <p>Every book in the house, who has read it, and what to get next. Tap any cover to log reading or lend it out.</p>
+        <a class="coralbtn" href="#wishlist" style="text-decoration:none">${ICON.eye} View wishlist</a></div>
+      <div class="picks">${kids.map(k=>{const n=[...S.books.entries()].filter(([id,b])=>suits(b,k)&&!readOf(id,k.id)).length;
+        return `<button class="pick" data-act="pickfor" data-m="${k.id}">${avatar(k,"big")}<span><strong>Picks for ${esc(k.name)}</strong><span class="s">${n} books right for age ${ageOf(k)} not read yet</span></span></button>`;}).join("")}</div>
+    </section>`:""}
+    <div class="sechead"><h2>${filtersOn?"Results":"Every book"} <small>${ids.length} of ${S.books.size}</small></h2>
+      ${filtersOn?`<button class="pill" data-act="clear">Clear filters</button>`:""}</div>
+    <div class="filters" style="margin-bottom:18px">
+      <select id="fwho" aria-label="Right for"><option value="">Right for anyone</option>${S.members.map(x=>`<option value="${x.id}" ${f.who===x.id?"selected":""}>Right for ${esc(x.name)}</option>`).join("")}</select>
+      <select id="flang" aria-label="Language"><option value="">All languages</option>${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${f.lang===k?"selected":""}>${v}</option>`).join("")}</select>
+      ${m?`<label class="check"><input type="checkbox" id="funread" ${f.unread?"checked":""}> Not finished by ${esc(m.name)}</label>`:""}
+      <label class="check"><input type="checkbox" id="fver" ${f.verify?"checked":""}> Needs checking</label>
+      <label class="check"><input type="checkbox" id="flent" ${f.lent?"checked":""}> Lent out</label>
+    </div>
+    <div class="grid">${ids.map(tile).join("")||`<div class="empty" style="grid-column:1/-1">No books match. Try clearing the filters.</div>`}</div>`;
+  const on=(sel,ev,fn)=>{const el=$(sel); if(el) el.addEventListener(ev,fn);};
+  on("#q","input",e=>{f.q=e.target.value; schedule();});
+  on("#flang","change",e=>{f.lang=e.target.value; schedule();});
+  on("#fwho","change",e=>{f.who=e.target.value; schedule();});
+  on("#funread","change",e=>{f.unread=e.target.checked; schedule();});
+  on("#fver","change",e=>{f.verify=e.target.checked; schedule();});
+  on("#flent","change",e=>{f.lent=e.target.checked; schedule();});
+}
+
+function stats(m){
+  const mine=[...S.reads.values()].filter(r=>r.memberId===m.id&&S.books.has(r.bookId)), done=mine.filter(r=>r.status==="done");
+  return {done,year:done.filter(r=>(r.end||"").startsWith(String(YEAR))),reading:mine.filter(r=>r.status==="reading"),want:mine.filter(r=>r.status==="want")};
+}
+function vReading(banner){
+  const m=member(S.me)||S.members[0]; if(!m){$("#app").innerHTML=banner+`<div class="empty">Add family members under People first.</div>`;return;}
+  const s=stats(m), day=today();
+  const ideas=[...S.books.keys()].filter(id=>suits(S.books.get(id),m)&&!readOf(id,m.id)&&!activeLoan(id)).sort((a,b)=>hash(a+m.id+day)-hash(b+m.id+day)).slice(0,10);
+  const sec=(t,list,empty)=>`<div class="sechead"><h2>${t} <small>${list.length}</small></h2></div>${list.length?`<div class="grid">${list.map(tile).join("")}</div>`:`<p class="muted">${empty}</p>`}`;
+  $("#app").innerHTML=banner+pageHead("My reading")+`
+    <div class="who-switch" role="group" aria-label="Who is reading">${S.members.map(x=>`<button class="${x.id===m.id?"on":""}" data-act="me" data-m="${x.id}">${avatar(x)}${esc(x.name)}</button>`).join("")}</div>
+    ${ageOf(m)!=null&&ageOf(m)<6?`<div class="hint">${esc(m.name)}'s books are read aloud. Log them when someone reads with ${esc(m.name)}. Reading a favourite again counts too: raise "Times read".</div>`:""}
+    ${sec("Reading now",s.reading.map(r=>r.bookId),"Nothing on the go. Pick one from the ideas below.")}
+    ${sec("Wants to read",s.want.map(r=>r.bookId),"Tap a cover and choose \"Wants to read\" to save it here.")}
+    <div class="sechead"><h2>From our shelf for ${esc(m.name)} <small>new ideas every day</small></h2></div><div class="grid">${ideas.map(tile).join("")}</div>
+    ${sec("Finished",s.done.sort((a,b)=>(b.end||"").localeCompare(a.end||"")).map(r=>r.bookId),"No finished books yet.")}`;
+}
+
+function vFamily(banner){
+  const cards=S.members.map(m=>{const s=stats(m), goal=m.goal||12, pct=Math.min(100,Math.round(s.year.length/goal*100));
+    return `<div class="person"><div class="nm">${avatar(m)}<div><h3>${esc(m.name)}</h3><span class="note">${ageOf(m)!=null?"age "+ageOf(m):"parent"}</span></div></div>
+      <div><span class="num">${s.year.length}</span> <span class="muted">of ${goal} in ${YEAR}</span></div>
+      <div class="meter" role="img" aria-label="${pct}% of goal"><i style="width:${pct}%;background:${esc(m.color)}"></i></div>
+      <div class="note">Reading: ${s.reading.map(r=>esc(S.books.get(r.bookId)?.title)).join(", ")||"nothing yet"}</div>
+      <div class="badges">${BADGES.filter(([n])=>s.done.length>=n).map(([,t])=>`<span class="badge">${t}</span>`).join("")}</div></div>`;}).join("");
+  const months="JFMAMJJASOND".split("");
+  const counts=S.members.map(m=>months.map((_,i)=>[...S.reads.values()].filter(r=>r.memberId===m.id&&r.status==="done"&&(r.end||"").startsWith(`${YEAR}-${String(i+1).padStart(2,"0")}`)).length));
+  const tot=months.map((_,i)=>counts.reduce((s,c)=>s+c[i],0)), max=Math.max(1,...tot);
+  const recent=[...S.reads.values()].filter(r=>r.status==="done"&&r.end&&S.books.has(r.bookId)).sort((a,b)=>b.end.localeCompare(a.end)).slice(0,15);
+  $("#app").innerHTML=banner+pageHead("Family progress")+`<div class="people">${cards}</div>
+    <div class="sechead"><h2>Books finished each month <small>${YEAR}</small></h2></div>
+    <div class="chart"><div class="cols">${months.map((_,i)=>`<div class="col" title="${tot[i]} finished">${S.members.map((m,k)=>counts[k][i]?`<i style="height:${counts[k][i]/max*100}%;background:${esc(m.color)}" title="${esc(m.name)}: ${counts[k][i]}"></i>`:"").join("")}</div>`).join("")}</div>
+      <div class="mlabels">${months.map(x=>`<span>${x}</span>`).join("")}</div>
+      <div class="legend">${S.members.map(m=>`<span><span class="sw" style="background:${esc(m.color)}"></span>${esc(m.name)}</span>`).join("")}<span>Busiest month: ${Math.max(0,...tot)} books</span></div></div>
+    <div class="sechead"><h2>Recently finished</h2></div>
+    ${recent.length?`<div class="tablewrap"><table><thead><tr><th>Reader</th><th>Book</th><th>Finished</th><th>Rating</th><th>Thoughts</th></tr></thead><tbody>
+      ${recent.map(r=>{const m=member(r.memberId);return `<tr><td>${avatar(m)} ${esc(m?.name)}</td><td>${esc(S.books.get(r.bookId)?.title)}${r.readAloud?` <span class="tag">read aloud</span>`:""}</td><td style="font-variant-numeric:tabular-nums">${r.end}</td><td>${stars(r.rating)}</td><td>${esc(r.note)}</td></tr>`;}).join("")}</tbody></table></div>`
+      :`<div class="empty">No finished books yet. Tap any cover on the Shelf and choose a reader.</div>`}`;
+}
+
+function vWish(banner){
+  const groups=[["","Whole family"],...S.members.map(m=>[m.id,m.name])], items=[...S.wish.entries()];
+  const owned=new Set([...S.books.values()].map(b=>norm(b.title))), order={ordered:0,idea:1,got:2};
+  const card=([id,w])=>`<div class="wcard">${coverHTML({title:w.title,author:w.author,cat:w.cat??3,lang:w.lang})}
+    <div style="min-width:0"><div class="tt" style="margin-top:0">${esc(w.title)}</div><div class="ta">${esc(w.author||"")}</div>
+      <div class="flags" style="margin-top:6px">${w.minAge!=null?`<span class="tag">Age ${ageLabel(w)}</span>`:""}${w.lang&&w.lang!=="en"?`<span class="tag">${LANGS[w.lang]||w.lang}</span>`:""}
+        <span class="tag ${w.status==="got"?"ok":w.status==="ordered"?"warn":""}">${WSTATUS[w.status]||"Idea"}</span>${owned.has(norm(w.title))&&w.status!=="got"?`<span class="tag ok">On shelf already?</span>`:""}</div>
+      ${w.reason?`<div class="note" style="margin-top:6px">${esc(w.reason)}</div>`:""}
+      ${S.canWrite?`<div class="acts">${w.status!=="ordered"&&w.status!=="got"?`<button class="sbtn" data-act="wstat" data-w="${id}" data-s="ordered">Ordered</button>`:""}
+        ${w.status!=="got"?`<button class="sbtn p" data-act="wgot" data-w="${id}">Got it</button>`:""}<button class="sbtn" data-act="wdel" data-w="${id}">Remove</button></div>`:""}</div></div>`;
+  $("#app").innerHTML=banner+pageHead("Wishlist","what to get next")+`
+    <div class="filters"><span class="muted" style="flex:1 1 280px">Press <b>Got it</b> when a book arrives and it moves to the shelf.</span>
+      ${S.canWrite&&SAMPLE?`<select id="ideaFor" aria-label="Ideas for">${S.members.filter(m=>ageOf(m)!=null).map(m=>`<option value="${m.id}">Ideas for ${esc(m.name)}</option>`).join("")}<option value="">Ideas for the family</option></select><button class="coralbtn" data-act="ideas">Ask Claude for ideas</button>`:""}
+      ${S.canWrite?`<button class="btn ghost" data-act="wadd">Add a book</button>`:""}</div>
+    ${groups.map(([gid,name])=>{const list=items.filter(([,w])=>(w.forMember||"")===gid).sort((a,b)=>(order[a[1].status]??1)-(order[b[1].status]??1)||a[1].title.localeCompare(b[1].title));
+      return list.length?`<div class="sechead"><h2>${esc(name)} <small>${list.filter(([,w])=>w.status!=="got").length} to get</small></h2></div><div class="wgrid">${list.map(card).join("")}</div>`:"";}).join("")||`<div class="empty" style="margin-top:14px">The wishlist is empty.</div>`}`;
+}
+
+function vLending(banner){
+  const loans=[...S.loans.entries()].map(([id,l])=>({id,...l}));
+  const out=loans.filter(l=>!l.returned).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")), past=loans.filter(l=>l.returned).sort((a,b)=>b.returned.localeCompare(a.returned));
+  const over=l=>l.due&&l.due<today();
+  $("#app").innerHTML=banner+pageHead("Lending")+`
+    <p class="muted" style="margin:0">To lend a book, tap its cover on the Shelf and choose <b>Lend</b>. Lent books are left out of reading suggestions.</p>
+    <div class="sechead"><h2>Out on loan <small>${out.length}</small></h2></div>
+    ${out.length?`<div class="tablewrap"><table><thead><tr><th>Book</th><th>Borrower</th><th>Lent</th><th>Due back</th><th></th></tr></thead><tbody>
+      ${out.map(l=>`<tr><td>${esc(S.books.get(l.bookId)?.title||"(removed book)")}</td><td>${esc(l.borrower)}</td><td>${l.date}</td><td>${over(l)?`<span class="tag bad">${l.due} · overdue</span>`:(l.due||"–")}</td><td>${S.canWrite?`<button class="sbtn p" data-act="return" data-l="${l.id}">Returned</button>`:""}</td></tr>`).join("")}</tbody></table></div>`
+      :`<div class="empty">Every book is at home.</div>`}
+    <div class="sechead"><h2>History</h2></div>
+    ${past.length?`<div class="tablewrap"><table><thead><tr><th>Book</th><th>Borrower</th><th>Lent</th><th>Returned</th></tr></thead><tbody>
+      ${past.map(l=>`<tr><td>${esc(S.books.get(l.bookId)?.title||"(removed book)")}</td><td>${esc(l.borrower)}</td><td>${l.date}</td><td>${l.returned}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">No books have come back yet.</p>`}`;
+}
+
+function vPeople(banner){
+  const dis=S.canWrite?"":"disabled";
+  $("#app").innerHTML=banner+pageHead("People")+`
+    <p class="muted" style="margin:0 0 14px">Readers are family profiles, not accounts, so the children can log their reading on a parent's phone.</p>
+    <div class="tablewrap"><table><thead><tr><th>Name</th><th>Birth year</th><th>Colour</th><th>Yearly goal</th></tr></thead><tbody>
+    ${S.members.map(m=>`<tr><td><input id="pn-${m.id}" data-pm="${m.id}" data-f="name" value="${esc(m.name)}" ${dis}></td>
+      <td><input id="py-${m.id}" type="number" data-pm="${m.id}" data-f="birthYear" value="${m.birthYear??""}" placeholder="adult" style="width:110px" ${dis}></td>
+      <td><input id="pc-${m.id}" type="color" data-pm="${m.id}" data-f="color" value="${esc(m.color)}" style="padding:2px;width:52px;height:38px" ${dis}></td>
+      <td><input id="pg-${m.id}" type="number" min="1" data-pm="${m.id}" data-f="goal" value="${m.goal||12}" style="width:90px" ${dis}> books</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="muted" style="font-size:13.5px">Leave the birth year blank for adults: they see every book as suitable. Changes save as soon as you leave a box.</p>`;
+  document.querySelectorAll("[data-pm]").forEach(el=>el.addEventListener("change",()=>{
+    const f=el.dataset.f; let v=el.value; if(f==="birthYear") v=v?+v:null; if(f==="goal") v=Math.max(1,+v||12);
+    write(()=>col("members").doc(el.dataset.pm).update({[f]:v}),"Saved");
+  }));
+}
+
+/* ---------- Actions ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-act]"); if(!t) return; const a=t.dataset.act;
+  if(a==="open") bookDialog(t.dataset.b);
+  else if(a==="read") editRead(t.dataset.b,t.dataset.m);
+  else if(a==="edit") editBook(t.dataset.b);
+  else if(a==="add"){ if(S.canWrite) editBook(null); else toast("This view is read-only."); }
+  else if(a==="lend") lend(t.dataset.b);
+  else if(a==="return") write(()=>col("loans").doc(t.dataset.l).update({returned:today()}),"Marked as returned").then(()=>dlg.open&&dlg.close());
+  else if(a==="me"){S.me=t.dataset.m; schedule();}
+  else if(a==="pickfor"){S.me=t.dataset.m; location.hash="reading";}
+  else if(a==="cat"){S.f.cat=t.dataset.c; schedule();}
+  else if(a==="clear"){S.f={q:"",cat:"",lang:"",who:"",unread:false,verify:false,lent:false}; schedule();}
+  else if(a==="dosearch"){$("#q")?.focus(); document.querySelector(".grid")?.scrollIntoView({behavior:"smooth",block:"start"});}
+  else if(a==="scroll"){const r=$("#nowRow"); if(r) r.scrollBy({left:+t.dataset.d*320});}
+  else if(a==="photo") photoDialog();
+  else if(a==="wstat") write(()=>col("wishlist").doc(t.dataset.w).update({status:t.dataset.s}),"Marked as ordered");
+  else if(a==="wgot") wishGot(t.dataset.w);
+  else if(a==="wdel") confirmIn(t,()=>write(()=>col("wishlist").doc(t.dataset.w).delete(),"Removed from wishlist"));
+  else if(a==="wadd") wishAdd();
+  else if(a==="ideas") askIdeas($("#ideaFor")?.value||"");
+  else if(a==="sug") sendChat(t.dataset.q);
+});
+function confirmIn(btn,fn){ if(btn.dataset.armed){fn(); return;} btn.dataset.armed="1"; const old=btn.textContent; btn.textContent="Tap again to confirm"; setTimeout(()=>{btn.textContent=old; delete btn.dataset.armed;},3000); }
+
+const dlg=$("#dlg");
+function open(html,onSubmit){
+  dlg.innerHTML=html; if(!dlg.open) dlg.showModal();
+  dlg.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>dlg.close());
+  const form=dlg.querySelector("form");
+  if(form&&onSubmit) form.onsubmit=async e=>{e.preventDefault(); const btn=form.querySelector("[type=submit]"); if(btn) btn.disabled=true;
+    const ok=await onSubmit(new FormData(form)); if(ok!==false) dlg.close(); else if(btn) btn.disabled=false;};
+}
+dlg.addEventListener("click",e=>{if(e.target===dlg) dlg.close();});
+const catOptions=sel=>CATS.map((c,i)=>`<option value="${i}" ${+sel===i?"selected":""}>${esc(c[1])}</option>`).join("");
+const langOptions=sel=>Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${sel===k?"selected":""}>${v}</option>`).join("");
+const numOrNull=v=>v===""||v==null?null:+v;
+
+function bookDialog(id){
+  const b=S.books.get(id); if(!b) return; const loan=activeLoan(id);
+  open(`<div class="dlg">
+    <div class="detail-top">${coverHTML(b)}
+      <div style="min-width:0;display:flex;flex-direction:column;gap:6px"><h2>${esc(b.title)}</h2>${b.author?`<div class="ta" style="white-space:normal">${esc(b.author)}</div>`:""}
+        <div class="flags"><span class="tag">${esc(CATS[b.cat]?.[1]||"")}</span>${b.minAge!=null?`<span class="tag">Age ${ageLabel(b)}</span>`:""}<span class="tag">${LANGS[b.lang]||b.lang}</span>
+          ${b.copies>1?`<span class="tag">${b.copies} copies</span>`:""}${b.verify?`<span class="tag warn">Check title or author</span>`:""}${loan?`<span class="tag bad">Lent to ${esc(loan.borrower)}${loan.due?`, due ${loan.due}`:""}</span>`:""}</div>
+        ${b.isbn?`<div class="note">ISBN ${esc(b.isbn)}</div>`:""}${b.shelf?`<div class="note">Lives on: ${esc(b.shelf)}</div>`:""}${b.note?`<div class="note">${esc(b.note)}</div>`:""}</div></div>
+    <h3 style="font-size:16px;margin-top:4px">Who's reading it?</h3>
+    <div class="readers">${S.members.map(m=>{const r=readOf(id,m.id); return `<button class="reader" data-act="read" data-b="${id}" data-m="${m.id}">${avatar(m)}<strong>${esc(m.name)}</strong><span>${r?STATUS[r.status]+(r.rating?" · "+"★".repeat(r.rating):""):(suits(b,m)?"Tap to log":"Not their age yet")}</span></button>`;}).join("")}</div>
+    <div class="foot">${S.canWrite?`<div class="acts" style="margin:0"><button class="btn ghost" data-act="edit" data-b="${id}">Edit details</button>
+      ${loan?`<button class="btn ghost" data-act="return" data-l="${loan.id}">Mark returned</button>`:`<button class="btn ghost" data-act="lend" data-b="${id}">Lend</button>`}</div>`:"<span></span>"}
+      <button class="btn" data-close>Done</button></div></div>`);
+}
+
+function editBook(id,prefill,after){
+  const b=id?S.books.get(id):{title:"",author:"",isbn:"",cat:0,minAge:null,maxAge:null,lang:"en",copies:1,shelf:"",note:"",verify:false,...(prefill||{})};
+  const dup=!id&&b.title&&[...S.books.values()].find(x=>norm(x.title)===norm(b.title));
+  open(`<form class="dlg"><h2>${id?"Edit book":"Add a book"}</h2>
+    ${dup?`<div class="warnbar">"${esc(dup.title)}" is already on the shelf. Save only if this is another copy.</div>`:""}
+    <label class="field">Title<input name="title" id="bt" required value="${esc(b.title)}"></label>
+    <label class="field">Author / illustrator / publisher<input name="author" id="ba" value="${esc(b.author)}"></label>
+    <div class="two"><label class="field">Category<select name="cat" id="bc">${catOptions(b.cat)}</select></label><label class="field">Language<select name="lang" id="bl">${langOptions(b.lang)}</select></label></div>
+    <div class="two"><label class="field">Youngest age<input type="number" min="0" name="minAge" id="bmin" value="${b.minAge??""}"></label><label class="field">Oldest age (blank = and up)<input type="number" min="0" name="maxAge" id="bmax" value="${b.maxAge??""}"></label></div>
+    <div class="two"><label class="field">ISBN<input name="isbn" id="bi" value="${esc(b.isbn||"")}" inputmode="numeric"></label><label class="field">Copies<input type="number" min="1" name="copies" id="bcp" value="${b.copies||1}"></label></div>
+    <label class="field">Where it lives<input name="shelf" id="bs" value="${esc(b.shelf||"")}" placeholder="e.g. Girls' room, bottom shelf"></label>
+    <label class="field">Note<input name="note" id="bn" value="${esc(b.note||"")}"></label>
+    <label class="check" style="align-self:flex-start"><input type="checkbox" name="verify" id="bv" ${b.verify?"checked":""}> Title or author still needs checking</label>
+    <div class="foot">${id?`<button type="button" class="btn bad" id="del">Delete book</button>`:"<span></span>"}<div class="acts" style="margin:0"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn">Save</button></div></div>
+  </form>`, async fd=>{
+    const data={title:fd.get("title").trim(),author:fd.get("author").trim(),isbn:fd.get("isbn").trim(),cat:+fd.get("cat"),lang:fd.get("lang"),
+      minAge:numOrNull(fd.get("minAge")),maxAge:numOrNull(fd.get("maxAge")),copies:Math.max(1,+fd.get("copies")||1),shelf:fd.get("shelf").trim(),note:fd.get("note").trim(),verify:!!fd.get("verify")};
+    if(id) return write(()=>col("books").doc(id).update(data),"Book saved");
+    const ok=await write(()=>col("books").add({...data,addedAt:today()}),`Added "${data.title}"`); if(ok&&after) after(); return ok;
+  });
+  if(id) $("#del").onclick=e=>confirmIn(e.currentTarget,async()=>{ dlg.close();
+    await write(async()=>{ for(const [rid,r] of S.reads) if(r.bookId===id) await col("reads").doc(rid).delete();
+      for(const [lid,l] of S.loans) if(l.bookId===id) await col("loans").doc(lid).delete(); await col("books").doc(id).delete(); },"Book deleted"); });
+}
+
+function editRead(bid,mid){
+  const b=S.books.get(bid), m=member(mid); if(!b||!m) return;
+  if(!S.canWrite){toast("This view is read-only."); return;}
+  const r=readOf(bid,mid)||{status:"",start:"",end:"",rating:0,note:"",readAloud:ageOf(m)!=null&&ageOf(m)<6,times:1};
+  open(`<form class="dlg"><h2>${avatar(m)} ${esc(m.name)} · ${esc(b.title)}</h2>
+    <label class="field">Status<select name="status" id="rs"><option value="">Not started</option>${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${r.status===k?"selected":""}>${v}</option>`).join("")}</select></label>
+    <div class="two"><label class="field">Started<input type="date" name="start" id="rst" value="${r.start||""}"></label><label class="field">Finished<input type="date" name="end" id="ren" value="${r.end||""}"></label></div>
+    <label class="field">Rating<select name="rating" id="rr">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${+r.rating===n?"selected":""}>${n?"★".repeat(n)+"☆".repeat(5-n):"No rating"}</option>`).join("")}</select></label>
+    <label class="field">Thoughts or favourite part<textarea name="note" id="rn">${esc(r.note)}</textarea></label>
+    <div class="two"><label class="check" style="align-self:end"><input type="checkbox" name="readAloud" id="ra" ${r.readAloud?"checked":""}> Read aloud together</label><label class="field">Times read<input type="number" min="1" name="times" id="rt" value="${r.times||1}"></label></div>
+    <p class="note" style="margin:0">Dates fill in by themselves: today, when you choose Reading now or Finished.</p>
+    <div class="foot"><span></span><div class="acts" style="margin:0"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn">Save</button></div></div>
+  </form>`, async fd=>{
+    const ref=col("reads").doc(`${bid}__${mid}`), status=fd.get("status");
+    if(!status) return r.status?write(()=>ref.delete(),"Cleared"):true;
+    let start=fd.get("start"), end=fd.get("end");
+    if(status!=="want"&&!start) start=today(); if(status==="done"&&!end) end=today(); if(status!=="done") end="";
+    return write(()=>ref.set({bookId:bid,memberId:mid,status,start,end,rating:+fd.get("rating"),note:fd.get("note").trim(),readAloud:!!fd.get("readAloud"),times:Math.max(1,+fd.get("times")||1)}),
+      status==="done"?`Well done, ${m.name}!`:"Saved");
+  });
+}
+
+function lend(bid){
+  open(`<form class="dlg"><h2>Lend "${esc(S.books.get(bid)?.title)}"</h2>
+    <label class="field">Who is borrowing it?<input name="borrower" id="lb" required placeholder="e.g. Norah's classmate Aisha"></label>
+    <div class="two"><label class="field">Lent on<input type="date" name="date" id="ld" value="${today()}"></label><label class="field">Due back (optional)<input type="date" name="due" id="ldu"></label></div>
+    <div class="foot"><span></span><div class="acts" style="margin:0"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn">Lend</button></div></div>
+  </form>`, fd=>write(()=>col("loans").add({bookId:bid,borrower:fd.get("borrower").trim(),date:fd.get("date")||today(),due:fd.get("due")||"",returned:""}),"Loan recorded"));
+}
+
+function wishAdd(){
+  open(`<form class="dlg"><h2>Add to wishlist</h2>
+    <label class="field">Title<input name="title" id="wt" required></label><label class="field">Author<input name="author" id="wa"></label>
+    <div class="two"><label class="field">For<select name="forMember" id="wf"><option value="">Whole family</option>${S.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("")}</select></label><label class="field">Language<select name="lang" id="wl">${langOptions("en")}</select></label></div>
+    <div class="two"><label class="field">Youngest age<input type="number" name="minAge" id="wmin"></label><label class="field">Oldest age<input type="number" name="maxAge" id="wmax"></label></div>
+    <label class="field">Why this one?<input name="reason" id="wr"></label>
+    <div class="foot"><span></span><div class="acts" style="margin:0"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn">Add</button></div></div>
+  </form>`, fd=>write(()=>col("wishlist").add({title:fd.get("title").trim(),author:fd.get("author").trim(),forMember:fd.get("forMember"),lang:fd.get("lang"),
+    minAge:numOrNull(fd.get("minAge")),maxAge:numOrNull(fd.get("maxAge")),reason:fd.get("reason").trim(),status:"idea"}),"Added to wishlist"));
+}
+function wishGot(wid){
+  const w=S.wish.get(wid); if(!w) return;
+  const cat=w.cat??(w.minAge!=null&&w.minAge<6?0:w.minAge!=null&&w.minAge<13?3:5);
+  editBook(null,{title:w.title,author:w.author||"",lang:w.lang||"en",minAge:w.minAge??null,maxAge:w.maxAge??null,cat},()=>write(()=>col("wishlist").doc(wid).update({status:"got"})));
+}
+
+/* ---------- Claude: photos, ideas, librarian ---------- */
+const CAT_LIST=CATS.map((c,i)=>`${i} = ${c[1]}`).join("; ");
+const SAMPLE_ERR={not_granted:"Claude isn't allowed on this page for you.",rate_limited:"Claude is busy for your account right now. Try again in a little while.",
+  image_rejected:"That photo couldn't be read. Try a JPEG or PNG under 20 MB.",refused:"Claude couldn't help with that.",invalid_json:"Claude's answer came back garbled. Try again.",session_expired:"Please sign in to claude.ai again."};
+const errMsg=e=>SAMPLE_ERR[e?.code]||"Something went wrong reaching Claude. Try again.";
+
+function photoDialog(){
+  open(`<div class="dlg"><h2>Add from photo</h2>
+    <p class="muted" style="margin:0">Photograph one book's cover, or the back with the barcode, and Claude fills in the details for you to check. Or photograph a row of spines to add many at once.</p>
+    <div class="filters"><label class="check"><input type="radio" name="mode" value="one" checked> One book</label><label class="check"><input type="radio" name="mode" value="shelf"> A shelf of spines</label></div>
+    <input type="file" id="pf" accept="${esc((IMG?.mediaTypes||["image/jpeg","image/png"]).join(","))}" multiple>
+    <div id="pout"></div>
+    <div class="foot"><span></span><div class="acts" style="margin:0"><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn" id="pgo">Read photo</button></div></div></div>`);
+  let ctl=null;
+  $("#pgo").onclick=async()=>{
+    const files=[...$("#pf").files].slice(0,IMG?.maxCount||4), mode=dlg.querySelector("[name=mode]:checked").value;
+    if(!files.length){$("#pout").innerHTML=`<p class="muted">Choose or take a photo first.</p>`; return;}
+    ctl=new AbortController(); $("#pgo").disabled=true;
+    $("#pout").innerHTML=`<p class="muted"><span class="spin"></span>Claude is reading the ${mode==="one"?"book":"spines"}. This can take up to a minute. <button class="sbtn" id="pstop">Stop</button></p>`;
+    $("#pstop").onclick=()=>ctl.abort();
+    const common=`You are cataloguing a family's home library in Kerala, India (English, Malayalam and some Arabic books). Categories: ${CAT_LIST}. Language codes: "en", "ml", "ar". For Malayalam titles, use the English-letter spelling printed on the book if there is one, otherwise transliterate the way Kerala publishers usually spell it. Ages are the typical reader age range (minAge, maxAge; maxAge null means "and up"). Never invent a title you can't read.`;
+    try{
+      if(mode==="one"){
+        const r=await SAMPLE.json(`${common}\nThe photo(s) show ONE book: front cover, back cover or title page. Reply with only a JSON object: {"title": string, "author": string (author, plus illustrator or publisher if printed), "isbn": string (digits from the barcode or copyright page, or ""), "language": "en"|"ml"|"ar", "category": number, "minAge": number|null, "maxAge": number|null, "unsure": boolean, "note": string (short; what was unclear, or "")}`,{images:files,signal:ctl.signal});
+        if(!r||!r.title) throw {code:"invalid_json"};
+        editBook(null,{title:r.title,author:r.author||"",isbn:r.isbn||"",lang:LANGS[r.language]?r.language:"en",cat:CATS[r.category]?r.category:0,
+          minAge:typeof r.minAge==="number"?r.minAge:null,maxAge:typeof r.maxAge==="number"?r.maxAge:null,verify:!!r.unsure,note:r.note||""});
+      }else{
+        const arr=await SAMPLE.json(`${common}\nThe photo(s) show book spines on a shelf. List every book whose spine you can read, left to right. Reply with only a JSON array of {"title": string, "author": string, "language": "en"|"ml"|"ar", "category": number, "minAge": number|null, "maxAge": number|null, "unsure": boolean}. Skip spines you cannot read at all.`,{images:files,signal:ctl.signal});
+        showShelfScan(Array.isArray(arr)?arr:[]);
+      }
+    }catch(e){ const o=$("#pout"); if(o) o.innerHTML=e?.code==="cancelled"?"":`<p class="warnbar">${esc(errMsg(e))}</p>`; }
+    finally{ const g=$("#pgo"); if(g) g.disabled=false; }
+  };
+}
+function showShelfScan(arr){
+  const owned=new Set([...S.books.values()].map(b=>norm(b.title)));
+  if(!arr.length){$("#pout").innerHTML=`<p class="warnbar">No readable spines found. Try a closer, straighter photo in good light.</p>`; return;}
+  $("#pout").innerHTML=`<p class="muted" style="margin:4px 0">${arr.length} books found. Untick any you don't want and fix spellings, then add them.</p>
+    <div class="scan-list">${arr.map((r,i)=>{const have=owned.has(norm(r.title));
+      return `<div class="scan-row"><input type="checkbox" id="sk${i}" ${have?"":"checked"} aria-label="Add this book" style="width:auto">
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+          <div class="two"><input id="st${i}" value="${esc(r.title)}" aria-label="Title"><input id="sa${i}" value="${esc(r.author||"")}" placeholder="Author" aria-label="Author"></div>
+          <div class="two"><select id="sc${i}" aria-label="Category">${catOptions(CATS[r.category]?r.category:0)}</select><select id="sl${i}" aria-label="Language">${langOptions(LANGS[r.language]?r.language:"en")}</select></div>
+          <div class="flags">${have?`<span class="tag ok">Already on shelf</span>`:""}${r.unsure?`<span class="tag warn">Hard to read</span>`:""}${r.minAge!=null?`<span class="tag">Age ${ageLabel(r)}</span>`:""}</div></div></div>`;}).join("")}</div>
+    <div class="foot"><span></span><button class="btn" id="sadd">Add ticked books</button></div>`;
+  $("#sadd").onclick=async()=>{ $("#sadd").disabled=true; let n=0;
+    for(let i=0;i<arr.length;i++){ if(!$("#sk"+i).checked) continue; const r=arr[i];
+      const data={title:$("#st"+i).value.trim(),author:$("#sa"+i).value.trim(),isbn:"",cat:+$("#sc"+i).value,lang:$("#sl"+i).value,
+        minAge:typeof r.minAge==="number"?r.minAge:null,maxAge:typeof r.maxAge==="number"?r.maxAge:null,copies:1,shelf:"",note:"",verify:!!r.unsure,addedAt:today()};
+      if(!data.title) continue; if(await write(()=>col("books").add(data))) n++; else break; }
+    dlg.close(); toast(`Added ${n} book${n===1?"":"s"} to the shelf`); };
+}
+
+async function askIdeas(mid){
+  const m=member(mid), age=ageOf(m);
+  const titles=[...S.books.values()].map(b=>b.title).concat([...S.wish.values()].map(w=>w.title));
+  const liked=m?[...S.reads.values()].filter(r=>r.memberId===m.id&&r.status==="done").sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,12).map(r=>`${S.books.get(r.bookId)?.title}${r.rating?` (${r.rating}/5)`:""}`):[];
+  open(`<div class="dlg"><h2>Ideas for ${esc(m?.name||"the whole family")}</h2><div id="iout"><p class="muted"><span class="spin"></span>Claude is thinking about what to read next… <button class="sbtn" id="istop">Stop</button></p></div>
+    <div class="foot"><span></span><button type="button" class="btn ghost" data-close>Close</button></div></div>`);
+  const ctl=new AbortController(); $("#istop").onclick=()=>ctl.abort();
+  try{
+    const list=await SAMPLE.json(`Suggest 6 books for ${m?`a ${age}-year-old reader called ${m.name}`:"a Muslim family in Kerala, India, to read and discuss together"}. The family is Muslim and lives in Kerala, India; they read English and Malayalam. Suggest only real, well-known, in-print books you are confident exist with the correct author, suitable for a Muslim family. Include at least one Malayalam book and one by a Muslim author or with Muslim characters.${liked.length?` Books ${m.name} has finished recently: ${liked.join("; ")}.`:""}\nDo NOT suggest any of these, which the family already owns or plans to get: ${titles.join("; ")}.\nReply with only a JSON array of {"title": string, "author": string, "language": "en"|"ml", "minAge": number, "maxAge": number|null, "reason": string (one short sentence, written to the parent)}.`,{signal:ctl.signal,cache:false});
+    const arr=(Array.isArray(list)?list:[]).filter(x=>x&&x.title);
+    $("#iout").innerHTML=arr.length?`<div class="scan-list">${arr.map((x,i)=>`<div class="scan-row"><input type="checkbox" id="ik${i}" checked aria-label="Add" style="width:auto">
+      <div><div class="tt" style="margin:0">${esc(x.title)}</div><div class="ta">${esc(x.author||"")}</div><div class="flags" style="margin:4px 0">${x.minAge!=null?`<span class="tag">Age ${ageLabel(x)}</span>`:""}${x.language==="ml"?`<span class="tag">Malayalam</span>`:""}</div><div class="note">${esc(x.reason||"")}</div></div></div>`).join("")}</div>
+      <div class="foot"><span class="note">Check the details before you buy.</span><button class="btn" id="iadd">Add ticked to wishlist</button></div>`:`<p class="warnbar">No suggestions came back. Try again.</p>`;
+    if(arr.length) $("#iadd").onclick=async()=>{ $("#iadd").disabled=true; let n=0;
+      for(let i=0;i<arr.length;i++){ if(!$("#ik"+i).checked) continue; const x=arr[i];
+        if(await write(()=>col("wishlist").add({title:String(x.title),author:String(x.author||""),forMember:mid,lang:x.language==="ml"?"ml":"en",
+          minAge:typeof x.minAge==="number"?x.minAge:null,maxAge:typeof x.maxAge==="number"?x.maxAge:null,reason:String(x.reason||""),status:"idea"}))) n++; else break; }
+      dlg.close(); toast(`Added ${n} idea${n===1?"":"s"} to the wishlist`); };
+  }catch(e){ const o=$("#iout"); if(o) o.innerHTML=e?.code==="cancelled"?`<p class="muted">Stopped.</p>`:`<p class="warnbar">${esc(errMsg(e))}</p>`; }
+}
+
+/* Librarian chat */
+function chatContext(){
+  const fam=S.members.map(m=>`${m.name}${ageOf(m)!=null?` (age ${ageOf(m)})`:" (parent)"}`).join(", ");
+  const shelf=[...S.books.entries()].map(([id,b])=>{
+    const who=S.members.map(m=>{const r=readOf(id,m.id); return r?`${m.name}:${r.status}${r.rating?" "+r.rating+"/5":""}`:"";}).filter(Boolean).join(",");
+    return `${b.title} | ${CATS[b.cat]?.[0]} | age ${ageLabel(b)||"any"} | ${b.lang}${activeLoan(id)?" | LENT OUT":""}${who?" | "+who:""}`;}).join("\n");
+  const wish=[...S.wish.values()].filter(w=>w.status!=="got").map(w=>`${w.title} (${w.author||""})`).join("; ");
+  return `You are the friendly librarian for a Muslim family in Kerala, India, who read English and Malayalam. Family: ${fam}. Today is ${today()}.
+Answer warmly and briefly (2-5 short sentences, plain words a child could read). Recommend books from THEIR SHELF first, matched to the reader's age, and prefer books the reader hasn't finished and that aren't lent out. If you suggest buying something new, say clearly it's not on the shelf, and only name real books you are sure exist.
+If your answer recommends specific books from the shelf, finish with one last line exactly like: BOOKS: Title one; Title two  (exact shelf titles, at most 3). Otherwise leave that line out.
+
+THE SHELF (title | type | ages | language | who has read it):
+${shelf}
+
+WISHLIST (not owned yet): ${wish}`;
+}
+function splitBooks(text){
+  const i=text.lastIndexOf("BOOKS:"); if(i<0) return {body:text.trim(),titles:[]};
+  return {body:text.slice(0,i).trim(),titles:text.slice(i+6).split(";").map(s=>s.trim()).filter(Boolean)};
+}
+function matchBooks(titles){
+  const idx=new Map([...S.books.entries()].map(([id,b])=>[norm(b.title),id]));
+  return titles.map(t=>idx.get(norm(t))).filter(Boolean).slice(0,3);
+}
+function renderChat(){
+  const el=$("#chat"); if(!el) return;
+  const kids=S.members.filter(m=>ageOf(m)!=null);
+  const sugs=[...kids.map(k=>ageOf(k)<6?`A bedtime book for ${k.name}`:`What should ${k.name} read next?`),"Which Malayalam books do we have for children?"];
+  const msgs=S.chat.map((m,i)=>{
+    if(m.role==="user") return `<div class="msg me">${esc(m.content)}</div>`;
+    const {body,titles}=splitBooks(m.content), ids=matchBooks(titles);
+    return `<div class="msg bot" ${i===S.chat.length-1?'id="lastBot"':""}>${esc(body)||'<span class="spin"></span>Thinking…'}${ids.length?`<div class="minis">${ids.map(tile).join("")}</div>`:""}</div>`;}).join("");
+  el.innerHTML=`
+    <div class="chat-head"><h2>Librarian</h2>${S.chat.length?`<button class="pill" id="chatNew">New chat</button>`:""}</div>
+    <div class="infocard"><svg class="i" viewBox="0 0 24 24" style="color:var(--purple);flex:none"><path d="M5 4h4v16H5zM11 4h4v16h-4zM17 5l3-1 2.5 15.5-3 1z"/></svg>
+      <div><strong>Ask about our shelf</strong><span>Knows every book and who has read it.</span></div></div>
+    <div class="msgs" id="msgs">${SAMPLE?(msgs||`<div class="msg bot">Assalamu alaikum! Ask me what to read next, or which books suit someone.</div><div class="sugs">${sugs.map(q=>`<button data-act="sug" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`)
+      :`<div class="msg bot">The librarian works when this page is open on claude.ai and Claude is allowed for your account.</div>`}</div>
+    <form class="composer" id="chatForm"><input id="chatIn" placeholder="Write a message…" autocomplete="off" aria-label="Message" ${SAMPLE?"":"disabled"}>
+      <button class="send" aria-label="Send" ${SAMPLE&&!S.chatBusy?"":"disabled"}>${ICON.send}</button></form>`;
+  const box=$("#msgs"); box.scrollTop=box.scrollHeight;
+  $("#chatForm").onsubmit=e=>{e.preventDefault(); const v=$("#chatIn").value.trim(); if(v) sendChat(v);};
+  const nb=$("#chatNew"); if(nb) nb.onclick=()=>{chatCtl?.abort(); S.chat=[]; S.chatBusy=false; renderChat();};
+}
+let chatCtl=null;
+async function sendChat(q){
+  if(!SAMPLE||S.chatBusy) return;
+  if(!S.ready.books){toast("The shelf is still loading."); return;}
+  S.chat.push({role:"user",content:q}); S.chat.push({role:"assistant",content:""}); S.chatBusy=true; renderChat();
+  const turns=[{role:"user",content:chatContext()},...S.chat.slice(0,-1).slice(-12)];
+  chatCtl=new AbortController(); const mine=S.chat[S.chat.length-1];
+  try{
+    const {text}=await SAMPLE(turns,{cache:false,signal:chatCtl.signal,onText:({text})=>{mine.content=text; const b=$("#lastBot"); if(b) b.textContent=splitBooks(text).body.replace(/BOOKS?:?$/,"");}});
+    mine.content=text;
+  }catch(e){ if(e?.code==="cancelled") return; mine.content=(e?.text?e.text+"\n\n":"")+errMsg(e); }
+  finally{ if(S.chat.includes(mine)){S.chatBusy=false; renderChat(); setTimeout(()=>$("#chatIn")?.focus(),0);} }
+}
+
+route(); renderChat(); boot();
+</script>
+
+</body></html>

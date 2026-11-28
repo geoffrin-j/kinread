@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Family Library</title>
+<style>
+  :root{
+    --bg:#faf7f2; --card:#fff; --ink:#2b2a28; --muted:#7a756d; --line:#e8e2d8;
+    --accent:#2f6f5e; --accent-soft:#e3efe9; --warn:#b4621d; --warn-soft:#fbeee2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  header{background:var(--accent);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header h1{margin:0;font-size:20px;font-weight:650}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav button{background:transparent;border:0;color:#d8ebe4;padding:8px 12px;border-radius:8px;font-size:14px;cursor:pointer}
+  nav button.active,nav button:hover{background:rgba(255,255,255,.16);color:#fff}
+  main{max-width:1150px;margin:0 auto;padding:20px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  textarea{width:100%;min-height:60px}
+  button.btn{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  button.btn.ghost{background:#fff;color:var(--accent)}
+  button.btn.small{padding:4px 10px;font-size:13px}
+  button.btn.danger{border-color:#a33;background:#fff;color:#a33}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .book h3{margin:0 0 4px;font-size:15px;line-height:1.3}
+  .book .by{color:var(--muted);font-size:13px;margin-bottom:8px}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:#f1ede6;color:#5d574e;margin:2px 4px 2px 0}
+  .tag.verify{background:var(--warn-soft);color:var(--warn)}
+  .tag.lent{background:#fde8e8;color:#a33}
+  .dots{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+  .dot{font-size:11.5px;padding:2px 7px;border-radius:99px;color:#fff;cursor:pointer;opacity:.95}
+  .dot.want{opacity:.45}
+  .dot.reading{outline:2px dashed rgba(0,0,0,.25);outline-offset:1px}
+  .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .member{border-top:5px solid}
+  .member h2{margin:0;font-size:18px}
+  .big{font-size:28px;font-weight:700}
+  .muted{color:var(--muted)}
+  .bar{height:8px;background:#eee8de;border-radius:99px;overflow:hidden;margin:6px 0}
+  .bar>div{height:100%}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+  th{background:#f4f0e9;font-weight:600}
+  dialog{border:0;border-radius:14px;padding:0;max-width:560px;width:94vw;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog form,dialog .pad{padding:20px}
+  dialog h2{margin-top:0}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  label input,label select{width:100%;color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .badge{display:inline-block;margin:3px;padding:4px 10px;border-radius:99px;background:#fff6d6;border:1px solid #f0dc8a;font-size:13px}
+  .section-title{margin:26px 0 8px;font-size:17px}
+  .empty{padding:30px;text-align:center;color:var(--muted)}
+  .stars{color:#e0a400;letter-spacing:1px}
+  .hint{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+  @media(max-width:600px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 Our Family Library</h1>
+  <nav id="nav">
+    <button data-view="shelf" class="active">Shelf</button>
+    <button data-view="family">Family</button>
+    <button data-view="reader">My Reading</button>
+    <button data-view="lending">Lending</button>
+    <button data-view="settings">Settings & Backup</button>
+  </nav>
+</header>
+<main id="app"></main>
+
+<dialog id="dlg"></dialog>
+
+<script>
+/* ---------- Seed data (spellings corrected; "verify" = please check the physical book) ---------- */
+const CATEGORIES = [
+  "Picture books & early readers","Story collections & moral stories","Activity, craft & fun learning",
+  "Children's fiction & chapter books","Classics","Adult & young-adult fiction","Reference & exam prep",
+  "Biographies & history","Self-help & personal development","Islamic books for children",
+  "Quran study & Arabic","Hadith & the Prophet ﷺ","Companions & Islamic history",
+  "Belief, worship & spirituality","Islamic thought, life & family"
+];
+// Format: Title | Author/Publisher | minAge | maxAge | lang(en/ml) | flags (v=verify) | note
+const SEED = {
+0:`Messy|Nicola Tuxworth|2|4
+The First Hundred Words|Heather Amery, ill. Stephen Cartwright (Usborne)|2|4
+Lulu and Bob|Lerryn Korda|2|5|en|v
+The Cross Rabbit|Nick Butterworth|3|6|en|v
+Leo and the Wallpaper Jungle|Rachel Pank|3|6
+The Magical Toy Box|Melanie Joyce, ill. James Newman Gray|3|6
+Spring Awakening|Buzz Books|3|6
+Penny and Pup|Linda Jennings|3|6
+The Enormous Turnip||3|6
+A Crocodile for Billy|Lloyd's TLB|3|6|en|v
+Captain Duck|Jez Alborough|3|6
+Starting School|Ladybird|3|6
+Snow White and the Seven Dwarfs|Marks & Spencer|3|7
+Cock-a-Doodle-Doo!|Franz Brandenberg & Aliki|4|6
+The Gingerbread Man|First Readers|4|6
+The Town Mouse and the Country Mouse|Read It Yourself with Ladybird|4|6
+Noddy|Enid Blyton|4|7
+Nursery Rhymes|Alistair Hedley|0|5|en|v
+Quacky Quack-Quack!|Ian Whybrow, ill. Russell Ayto|2|4
+Fun with Words: The Mouse Family|Brimax|3|5
+The Princess and the Frog|Disney|3|6
+Sylvie's Seahorse|Mara Bergman|3|6|en|v
+The Red Hen|Oxford Reading Tree (Biff, Chip and Kipper), Level 2|4|6
+Cockatoos|Quentin Blake|4|7
+Bambi|Disney|5|8`,
+1:`The Box of Biscuits|OM Books|5|8|en||Possibly 2 copies
+The Ungrateful Traveller|OM Books|5|8
+The Tortoise and the Hare|OM Books|5|8
+The Hungry Fox and the Shepherds|OM Books|5|8
+The Goose That Laid the Golden Eggs|OM Books|5|8
+The Clever Fox and the Goat|OM Books|5|8
+After Three Days|OM Books|5|8
+The Jackal Learns a Lesson|OM Books|5|8
+Pinocchio|Favourite Tales|5|8
+The Elves and the Shoemaker|Favourite Tales|5|8
+Ali Baba and the Forty Thieves||5|9
+The Adventures of Tom Thumb|Charles Baker Books|5|9|en|v
+Magical Stories for Girls|Nicola Baxter|5|9
+Moral Tales|Navneet|6|10
+365 Bedtime Stories|Grandreams|3|8|en||Read-aloud
+Vikram and Vetal|Shree Book Centre|8|12
+Manja Pavada|Dr. K. Sreekumar|6|10|ml|v`,
+2:`Ria Grows a Plant|Einstein Box|4|7
+Kids' Riddles||6|12|en|v
+100 Maths Puzzles||8|12
+The Rainy Day Book|Jane Bull (DK)|5|9
+365 Things to Make and Do||5|10
+Great Art Attack Stuff|Neil Buchanan|6|12
+Kalichu Padichu Midukkaravam|Shafi Kottayil|6|10|ml|v
+Magic Magic|Gopinath Muthukad|12||ml|v|Moved from fiction – move back if it's a story book`,
+3:`The Acorn Club|Just Read|6|9|en|v
+Big Nate on a Roll|Lincoln Peirce|8|12
+Big Nate Blasts Off|Lincoln Peirce|8|12
+Charlotte's Web|E.B. White|6|10
+Geronimo Stilton: The Mona Mousa Code|Geronimo Stilton|7|10
+Geronimo Stilton: Valentine's Day Disaster|Geronimo Stilton|7|10
+Micekings: The Famous Fjord Race|Geronimo Stilton|7|10
+Cavemice: I'm a Scaredy-Mouse!|Geronimo Stilton|7|10
+Thea Stilton and the Mystery in Paris|Thea Stilton|7|10
+Charlie and the Great Glass Elevator|Roald Dahl|7|11
+Five Have a Wonderful Time (Famous Five)|Enid Blyton|8|12
+Five Get into Trouble (Famous Five)|Enid Blyton|8|12
+Totto-chan: The Little Girl at the Window|Tetsuko Kuroyanagi (Malayalam translation)|8|12|ml
+Bhoomi Ammayum Makkalum|Subhash Chandran|8|12|ml|v
+Malgudi Adventures|R.K. Narayan|9|13
+Farm Boy|Michael Morpurgo|9|13
+Harry Potter and the Philosopher's Stone|J.K. Rowling|9|
+Harry Potter and the Prisoner of Azkaban|J.K. Rowling|9|`,
+4:`Arabian Nights|Andrew Lang|9|13|en||Moved from story collections
+The Jungle Book|Rudyard Kipling|8|12
+The Happy Prince and Other Tales|Oscar Wilde|8|12
+Alice's Adventures in Wonderland|Lewis Carroll|8|
+The Railway Children|E. Nesbit|8|12
+Treasure Island|Robert Louis Stevenson|10|
+Robinson Crusoe|Daniel Defoe|10|
+Tarzan of the Apes|Edgar Rice Burroughs|10|
+The Time Machine|H.G. Wells|11|
+Oliver Twist|Charles Dickens|11|
+The Three Musketeers|Alexandre Dumas|12|
+The Count of Monte Cristo|Alexandre Dumas|12|
+Great Expectations|Charles Dickens|12|
+A Tale of Two Cities|Charles Dickens|13|
+Pride and Prejudice|Jane Austen|14|
+One Act Plays|University of Kerala|15|`,
+5:`The Alchemist|Paulo Coelho|14|
+Origin|Dan Brown|16|
+The Eighth Scroll|Dr. Laurence B. Brown|16|`,
+6:`Weather|DK Eye Wonder|6|10
+Earth and Atmosphere|Science Made Easy|9|13
+Children's Dictionary||6|10
+National Geographic Answer Book: 10,001 Fast Facts About Our World|National Geographic|8|
+1001 Inventions That Changed the World|Ed. Jack Challoner, preface by Trevor Baylis|9|
+LSS 2025 (Class 4 scholarship exam)||9|10
+Britannica Reference Encyclopedia|Encyclopaedia Britannica|10|`,
+7:`World's Greatest Leaders|Wonder House Books|8|12
+Jawaharlal Nehru|Janic Publishers|8|12|en|v
+Rabindranath Tagore|Janic Publishers|8|12|en|v
+James Watt|Janic Publishers|8|12|en|v
+Queen Elizabeth: A Platinum Jubilee Celebration||8|
+World's Greatest Sports Stars|Wonder House Books|8|12
+World Famous Scientists|Sharon Books|9|13|en|v
+Freedom Fighters|H & C Books|9|13
+Playing It My Way|Sachin Tendulkar (autobiography)|12|`,
+8:`Good Touch, Bad Touch|Life Issues series|4||en||Read together with a parent
+Teasing|Life Issues series|6|10
+Bullying|Life Issues series|6|10
+Making Choices|Life Issues series|6|10
+Respecting Others|Life Issues series|6|10
+Anger|Life Issues series|6|10|en|v
+Insults|Life Issues series|6|10|en|v
+Prejudices|Life Issues series|8|12
+Violence|Life Issues series|8|12
+The Leader in Me|Stephen R. Covey|8|12|en|v|Kids' edition or the adult original?
+The Winner's Manual|DK Books|10||en|v
+You Can Win|Shiv Khera|14|
+How to Win Friends and Influence People|Dale Carnegie|14|
+Men Are from Mars, Women Are from Venus|John Gray|18|`,
+9:`I Can Say Bismillah|Yasmin Ibrahim|2|5
+Animal Arabic|Goodword Books|3|6
+Hajj Picture Book||4|8
+My Quran Friends|Saniyasnain Khan (Goodword)|4|8
+The Story of Adam|Moazzam Zaman|5|9
+The Story of Nuh|Moazzam Zaman|5|9
+Allah and Me|Vinnie Rahman|6|10|en|v
+Makkalodu Parayanulla Kadhakal|Arshad Al Hikami|6|10|ml
+20 Hadith for Kids||6|10
+Allahuvinte Albhuthalokam||7|12|ml
+Pravachaka Kadhakal|Arshad Al Hikami|8|12|ml
+The Story of Fatima|Nafees Khan|8|12
+101 Sahaba Stories|Goodword Books|8|12`,
+10:`The Most Beautiful Names of Allah||0||en|v|Check which edition
+Asma-ul-Husna|Abdul Jabbar Abdullah|10|
+Quran Transliteration||0|
+80% of Quranic Words|Dr. Abdulazeez Abdulraheem (Understand Quran Academy)|12|
+Understand Quran (Malayalam)|Understand Quran Academy|12||ml
+Quran Translation||12|
+Tajweed|Muhammad Sha Moulavi|12||ml
+Allahu Quranil|K.C. Abdullah Moulavi|14||ml|v
+Quran Krodeekarana Charithram|M.M. Akbar|15||ml`,
+11:`40 Hadith of Imam Nawawi|Imam an-Nawawi|12|
+Abridged Biography of the Prophet|Sheikh Abdullah ibn Muhammad ibn Abdul Wahhab|14||en|v
+Nabiyude Namaskaram|Sheikh Muhammad Nasiruddin al-Albani|15||ml
+Hadeethukalude Pramanikatha|M.M. Akbar|15||ml`,
+12:`Abu Bakr as-Siddiq|Wisdom series|10|
+Umar ibn al-Khattab|Wisdom series|10|
+Uthman ibn Affan|Wisdom series|10|
+Ali ibn Abi Talib|Wisdom series|10|
+4 Khaleefas|Arshad Al Hikami|10||ml
+Farooq Umar|Shaikh Muhammad Karakunnu|14||ml
+Amr ibn al-Aas|Abdul Haq Sullami|14||ml
+Arivine Snehichavarude Kadhakal|Sheikh Ali ibn Muhammad al-Imran|14||ml
+Chanthamarnna Vyakthithwam|Kabeer M. Parali|15||ml`,
+13:`Allahuvine Ariyuka|M.M. Akbar|12||ml
+Rathri Namaskaram|Abdul Malik Morayoor|14||ml
+Paralokam|C. Muhammad Saleem Sullami|15||ml
+Aqeedathu Thawheed|Noufal Madeeni|15||ml
+Oru Nimisham Orayiram Anugrahangal|Swalahuddeen Swalahi|15||ml
+Means of Steadfastness in Islam|Sheikh Muhammad Salih al-Munajjid|16|
+Islamika Soofisam|Sayyid Ahmad Urooj Qadri|18||ml`,
+14:`Enjoy Your Life|Dr. Muhammad ibn Abdul Rahman al-Arifi|16|
+Yukthichinthayiloode Srashtavilekku|Proface|16||ml|v
+Manushyante Yadhartha Shathru|Dr. M. Usman|16||ml
+What Is the Purpose of Our Life?||16||en|v
+Joli Oru Amanath|Dawa Books|18||ml
+Islamika Bhavanam|Sheikh Muhammad Salih al-Munajjid|18||ml
+The Quest for Love and Intimacy|Muhammad al-Jibaly|18|
+Winning the Heart of Your Wife|Ibrahim ibn Saaleh al-Mahmood|18|
+Insurance|P.N. Abdurahman Abdul Latheef|18||ml`
+};
+const YEAR = new Date().getFullYear();
+const DEFAULT_MEMBERS = [
+  {id:"m1", name:"Geoffrin", birthYear:null, color:"#2f6f5e", goal:12},
+  {id:"m2", name:"Jasar",    birthYear:null, color:"#3d5a98", goal:12},
+  {id:"m3", name:"Sarah",    birthYear:YEAR-14, color:"#9b4dca", goal:20},
+  {id:"m4", name:"Norah",    birthYear:YEAR-9,  color:"#d9822b", goal:25},
+  {id:"m5", name:"Hawwa",    birthYear:YEAR-3,  color:"#d6457a", goal:50},
+];
+
+/* ---------- Storage ---------- */
+const KEY = "familyLibrary.v1";
+let db = load();
+function uid(){ return Math.random().toString(36).slice(2,10); }
+function seedBooks(){
+  const books=[];
+  Object.entries(SEED).forEach(([cat,txt])=>{
+    txt.trim().split("\n").forEach(line=>{
+      const [title,author,min,max,lang,flags,note]=line.split("|");
+      books.push({id:uid(),title,author:author||"",cat:+cat,
+        minAge:min===""||min==null?null:+min, maxAge:max===""||max==null?null:+max,
+        lang:lang||"en", verify:(flags||"").includes("v"), note:note||"", copies:1, shelf:"", addedAt:today()});
+    });
+  });
+  return books;
+}
+function load(){
+  try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.books) return d; }catch(e){}
+  return {books:seedBooks(), members:DEFAULT_MEMBERS, reads:[], loans:[], currentMember:"m1"};
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
+function today(){ return new Date().toISOString().slice(0,10); }
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const member=id=>db.members.find(m=>m.id===id);
+const book=id=>db.books.find(b=>b.id===id);
+const ageOf=m=>m.birthYear?YEAR-m.birthYear:null;
+const ageLabel=b=>b.minAge==null?"":(b.maxAge==null?`${b.minAge}+`:`${b.minAge}–${b.maxAge}`);
+const readsFor=(bid)=>db.reads.filter(r=>r.bookId===bid);
+const readOf=(bid,mid)=>db.reads.find(r=>r.bookId===bid&&r.memberId===mid);
+const activeLoan=bid=>db.loans.find(l=>l.bookId===bid&&!l.returned);
+const STATUS={want:"Want to read",reading:"Reading",done:"Finished"};
+function suits(b,m){
+  const a=ageOf(m); if(a==null) return true;            // adults: everything
+  if(b.minAge==null) return true;
+  return a>=b.minAge;
+}
+function stars(n){ return n?`<span class="stars">${"★".repeat(n)}${"☆".repeat(5-n)}</span>`:""; }
+
+/* ---------- Views ---------- */
+let view="shelf";
+let filters={q:"",cat:"",lang:"",who:"",status:"",verify:false};
+document.getElementById("nav").addEventListener("click",e=>{
+  const v=e.target.dataset.view; if(!v) return;
+  view=v; document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===v)); render();
+});
+function render(){ ({shelf:renderShelf,family:renderFamily,reader:renderReader,lending:renderLending,settings:renderSettings})[view](); }
+
+function renderShelf(){
+  const f=filters;
+  let list=db.books.filter(b=>{
+    if(f.q){ const q=f.q.toLowerCase(); if(!(b.title+" "+b.author+" "+b.note).toLowerCase().includes(q)) return false; }
+    if(f.cat!==""&&b.cat!==+f.cat) return false;
+    if(f.lang&&b.lang!==f.lang) return false;
+    if(f.verify&&!b.verify) return false;
+    if(f.who){ const m=member(f.who); if(!suits(b,m)) return false;
+      if(f.status==="unread"&&readOf(b.id,f.who)?.status==="done") return false; }
+    return true;
+  }).sort((a,b)=>a.cat-b.cat||(a.minAge??0)-(b.minAge??0)||a.title.localeCompare(b.title));
+  $("#app").innerHTML=`
+    <div class="row">
+      <input id="q" placeholder="Search title, author…" value="${esc(f.q)}" style="flex:1;min-width:200px">
+      <select id="fcat"><option value="">All categories</option>${CATEGORIES.map((c,i)=>`<option value="${i}" ${f.cat==i&&f.cat!==""?"selected":""}>${esc(c)}</option>`).join("")}</select>
+      <select id="flang"><option value="">All languages</option><option value="en" ${f.lang==="en"?"selected":""}>English</option><option value="ml" ${f.lang==="ml"?"selected":""}>Malayalam</option><option value="ar" ${f.lang==="ar"?"selected":""}>Arabic</option></select>
+      <select id="fwho"><option value="">Suitable for anyone</option>${db.members.map(m=>`<option value="${m.id}" ${f.who===m.id?"selected":""}>Suitable for ${esc(m.name)}</option>`).join("")}</select>
+      ${f.who?`<label style="margin:0"><input type="checkbox" id="funread" ${f.status==="unread"?"checked":""} style="width:auto"> not yet finished</label>`:""}
+      <label style="margin:0"><input type="checkbox" id="fver" ${f.verify?"checked":""} style="width:auto"> needs checking</label>
+      <button class="btn" id="addBook">+ Add book</button>
+    </div>
+    <p class="muted" style="margin:10px 0 0">${list.length} of ${db.books.length} books · Tap a coloured name to update that person's reading.</p>
+    <div class="grid">${list.map(bookCard).join("")||`<div class="empty">No books match.</div>`}</div>`;
+  $("#q").oninput=e=>{f.q=e.target.value; const pos=e.target.selectionStart; renderShelf(); const el=$("#q"); el.focus(); el.setSelectionRange(pos,pos);};
+  $("#fcat").onchange=e=>{f.cat=e.target.value; renderShelf();};
+  $("#flang").onchange=e=>{f.lang=e.target.value; renderShelf();};
+  $("#fwho").onchange=e=>{f.who=e.target.value; if(!f.who) f.status=""; renderShelf();};
+  if($("#funread")) $("#funread").onchange=e=>{f.status=e.target.checked?"unread":""; renderShelf();};
+  $("#fver").onchange=e=>{f.verify=e.target.checked; renderShelf();};
+  $("#addBook").onclick=()=>editBook();
+  bindCardActions();
+}
+function bookCard(b){
+  const loan=activeLoan(b.id);
+  const dots=db.members.map(m=>{
+    const r=readOf(b.id,m.id);
+    return `<span class="dot ${r?r.status:""}" data-read="${b.id}|${m.id}" title="${esc(m.name)}: ${r?STATUS[r.status]:"not started"}"
+      style="background:${r?m.color:"#cfc8bd"}">${esc(m.name)}${r?.status==="done"?" ✓":""}</span>`;}).join("");
+  return `<div class="card book">
+    <h3>${esc(b.title)}</h3>
+    <div class="by">${esc(b.author)||"&nbsp;"}</div>
+    <span class="tag">${esc(CATEGORIES[b.cat])}</span>
+    ${b.minAge!=null?`<span class="tag">Age ${ageLabel(b)}</span>`:""}
+    ${b.lang!=="en"?`<span class="tag">${b.lang==="ml"?"Malayalam":"Arabic"}</span>`:""}
+    ${b.copies>1?`<span class="tag">${b.copies} copies</span>`:""}
+    ${b.verify?`<span class="tag verify">check spelling/details</span>`:""}
+    ${loan?`<span class="tag lent">Lent to ${esc(loan.borrower)}</span>`:""}
+    ${b.note?`<div class="muted" style="font-size:12.5px;margin-top:6px">${esc(b.note)}</div>`:""}
+    <div class="dots">${dots}</div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost small" data-edit="${b.id}">Edit</button>
+    ${loan?`<button class="btn ghost small" data-return="${loan.id}">Mark returned</button>`:`<button class="btn ghost small" data-lend="${b.id}">Lend</button>`}</div>
+  </div>`;
+}
+function bindCardActions(){
+  document.querySelectorAll("[data-read]").forEach(el=>el.onclick=()=>{const [b,m]=el.dataset.read.split("|"); editRead(b,m);});
+  document.querySelectorAll("[data-edit]").forEach(el=>el.onclick=()=>editBook(el.dataset.edit));
+  document.querySelectorAll("[data-lend]").forEach(el=>el.onclick=()=>lendBook(el.dataset.lend));
+  document.querySelectorAll("[data-return]").forEach(el=>el.onclick=()=>{const l=db.loans.find(x=>x.id===el.dataset.return); l.returned=today(); save(); render();});
+}
+
+const BADGES=[[1,"🌱 First book"],[5,"📗 5 books"],[10,"🏅 10 books"],[25,"🌟 25 books"],[50,"🏆 50 books"],[100,"👑 100 books"]];
+function memberStats(m){
+  const mine=db.reads.filter(r=>r.memberId===m.id);
+  const done=mine.filter(r=>r.status==="done");
+  const thisYear=done.filter(r=>(r.end||"").startsWith(String(YEAR)));
+  return {mine,done,thisYear,reading:mine.filter(r=>r.status==="reading"),want:mine.filter(r=>r.status==="want")};
+}
+function renderFamily(){
+  const cards=db.members.map(m=>{
+    const s=memberStats(m); const pct=Math.min(100,Math.round(s.thisYear.length/(m.goal||1)*100));
+    const badges=BADGES.filter(([n])=>s.done.length>=n).map(([,t])=>`<span class="badge">${t}</span>`).join("");
+    return `<div class="card member" style="border-top-color:${m.color}">
+      <h2>${esc(m.name)} <span class="muted" style="font-size:13px;font-weight:400">${ageOf(m)!=null?`age ${ageOf(m)}`:""}</span></h2>
+      <div class="big" style="color:${m.color}">${s.thisYear.length}<span class="muted" style="font-size:15px;font-weight:400"> / ${m.goal} books in ${YEAR}</span></div>
+      <div class="bar"><div style="width:${pct}%;background:${m.color}"></div></div>
+      <div class="muted" style="font-size:13px">Reading now: ${s.reading.map(r=>esc(book(r.bookId)?.title)).join(", ")||"–"}</div>
+      <div style="margin-top:6px">${badges}</div>
+    </div>`;}).join("");
+  const recent=db.reads.filter(r=>r.status==="done"&&r.end).sort((a,b)=>b.end.localeCompare(a.end)).slice(0,15);
+  // Months chart for this year
+  const months=["J","F","M","A","M","J","J","A","S","O","N","D"];
+  const counts=db.members.map(m=>months.map((_,i)=>db.reads.filter(r=>r.memberId===m.id&&r.status==="done"&&(r.end||"").startsWith(`${YEAR}-${String(i+1).padStart(2,"0")}`)).length));
+  const max=Math.max(1,...months.map((_,i)=>counts.reduce((s,c)=>s+c[i],0)));
+  const chart=`<div style="display:flex;gap:8px;align-items:flex-end;height:140px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px">
+    ${months.map((mo,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+      <div style="width:70%;display:flex;flex-direction:column-reverse;height:${counts.reduce((s,c)=>s+c[i],0)/max*100}%">
+        ${db.members.map((m,k)=>counts[k][i]?`<div title="${esc(m.name)}: ${counts[k][i]}" style="flex:${counts[k][i]};background:${m.color};border-top:1px solid #fff"></div>`:"").join("")}
+      </div><div class="muted" style="font-size:11px;margin-top:4px">${mo}</div></div>`).join("")}
+  </div>`;
+  $("#app").innerHTML=`
+    <div class="members">${cards}</div>
+    <h3 class="section-title">Books finished each month in ${YEAR}</h3>${chart}
+    <h3 class="section-title">Recently finished</h3>
+    ${recent.length?`<table><tr><th>Who</th><th>Book</th><th>Finished</th><th>Rating</th><th>Thoughts</th></tr>
+      ${recent.map(r=>`<tr><td style="color:${member(r.memberId)?.color};font-weight:600">${esc(member(r.memberId)?.name)}</td><td>${esc(book(r.bookId)?.title)}${r.readAloud?' <span class="tag">read aloud</span>':""}</td><td>${r.end}</td><td>${stars(r.rating)}</td><td>${esc(r.note)}</td></tr>`).join("")}</table>`
+      :`<div class="card empty">No finished books yet — tap a name on any book in the Shelf to start tracking.</div>`}`;
+}
+
+function renderReader(){
+  const m=member(db.currentMember)||db.members[0]; const s=memberStats(m);
+  const suggestions=db.books.filter(b=>suits(b,m)&&!readOf(b.id,m.id)&&!activeLoan(b.id))
+    .sort(()=>Math.random()-.5).slice(0,8);
+  const section=(title,arr)=>`<h3 class="section-title">${title} (${arr.length})</h3>
+    <div class="grid">${arr.map(r=>book(r.bookId)).filter(Boolean).map(bookCard).join("")||`<div class="muted">Nothing here yet.</div>`}</div>`;
+  $("#app").innerHTML=`
+    <div class="row">${db.members.map(x=>`<button class="btn ${x.id===m.id?"":"ghost"}" data-who="${x.id}" style="${x.id===m.id?`background:${x.color};border-color:${x.color}`:`color:${x.color};border-color:${x.color}`}">${esc(x.name)}</button>`).join("")}</div>
+    ${m.name==="Hawwa"?`<div class="hint" style="margin-top:14px">Hawwa's books are read aloud — log them here when a grown-up or big sister reads with her. Re-reading favourites counts!</div>`:""}
+    ${section("📖 Reading now",s.reading)}
+    ${section("🔖 Want to read",s.want)}
+    <h3 class="section-title">✨ Ideas from our shelf for ${esc(m.name)}</h3>
+    <div class="grid">${suggestions.map(bookCard).join("")}</div>
+    ${section("✅ Finished",s.done.sort((a,b)=>(b.end||"").localeCompare(a.end||"")))}`;
+  document.querySelectorAll("[data-who]").forEach(el=>el.onclick=()=>{db.currentMember=el.dataset.who; save(); renderReader();});
+  bindCardActions();
+}
+
+function renderLending(){
+  const out=db.loans.filter(l=>!l.returned), past=db.loans.filter(l=>l.returned);
+  const overdue=l=>l.due&&l.due<today();
+  $("#app").innerHTML=`
+    <div class="hint">Lend a book from the Shelf using its <b>Lend</b> button. Books out on loan are hidden from reading suggestions.</div>
+    <h3 class="section-title">Currently lent out (${out.length})</h3>
+    ${out.length?`<table><tr><th>Book</th><th>Borrower</th><th>Lent on</th><th>Due back</th><th></th></tr>
+      ${out.map(l=>`<tr><td>${esc(book(l.bookId)?.title)}</td><td>${esc(l.borrower)}</td><td>${l.date}</td><td style="${overdue(l)?"color:#a33;font-weight:600":""}">${l.due||"–"}${overdue(l)?" (overdue)":""}</td><td><button class="btn ghost small" data-return="${l.id}">Returned</button></td></tr>`).join("")}</table>`
+      :`<div class="card empty">All our books are at home.</div>`}
+    <h3 class="section-title">Lending history</h3>
+    ${past.length?`<table><tr><th>Book</th><th>Borrower</th><th>Lent</th><th>Returned</th></tr>
+      ${past.map(l=>`<tr><td>${esc(book(l.bookId)?.title)}</td><td>${esc(l.borrower)}</td><td>${l.date}</td><td>${l.returned}</td></tr>`).join("")}</table>`:`<p class="muted">No history yet.</p>`}`;
+  bindCardActions();
+}
+
+function renderSettings(){
+  $("#app").innerHTML=`
+    <h3 class="section-title" style="margin-top:0">Family members</h3>
+    <table><tr><th>Name</th><th>Birth year (blank = adult)</th><th>Colour</th><th>Yearly goal (books)</th></tr>
+    ${db.members.map(m=>`<tr><td><input data-m="${m.id}" data-f="name" value="${esc(m.name)}"></td>
+      <td><input type="number" data-m="${m.id}" data-f="birthYear" value="${m.birthYear??""}" style="width:110px"></td>
+      <td><input type="color" data-m="${m.id}" data-f="color" value="${m.color}"></td>
+      <td><input type="number" data-m="${m.id}" data-f="goal" value="${m.goal}" style="width:90px"></td></tr>`).join("")}</table>
+    <h3 class="section-title">Backup</h3>
+    <p class="muted">Data is saved in this browser only. Export a backup now and then (and to move it to another device).</p>
+    <div class="row">
+      <button class="btn" id="exp">Export backup (.json)</button>
+      <label class="btn ghost" style="margin:0;color:var(--accent);cursor:pointer">Import backup<input type="file" id="imp" accept=".json" hidden></label>
+      <button class="btn ghost" id="csv">Export book list (.csv)</button>
+      <button class="btn danger" id="reset">Reset everything</button>
+    </div>`;
+  document.querySelectorAll("[data-m]").forEach(el=>el.onchange=()=>{
+    const m=member(el.dataset.m), f=el.dataset.f; let v=el.value;
+    if(f==="birthYear") v=v?+v:null; if(f==="goal") v=+v||1; m[f]=v; save();});
+  $("#exp").onclick=()=>download(`family-library-${today()}.json`,JSON.stringify(db,null,1),"application/json");
+  $("#csv").onclick=()=>{
+    const rows=[["Title","Author/Publisher","Category","Age","Language","Copies","Needs checking","Note"],
+      ...db.books.map(b=>[b.title,b.author,CATEGORIES[b.cat],ageLabel(b),b.lang,b.copies,b.verify?"yes":"",b.note])];
+    download(`family-library-books-${today()}.csv`,rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv");};
+  $("#imp").onchange=e=>{const file=e.target.files[0]; if(!file) return; file.text().then(t=>{
+    try{const d=JSON.parse(t); if(!d.books) throw 0; if(confirm("Replace all current data with this backup?")){db=d; save(); alert("Backup restored."); render();}}
+    catch{alert("That file doesn't look like a library backup.");}});};
+  $("#reset").onclick=()=>{if(confirm("Delete all reading records and loans and reload the original book list?")){localStorage.removeItem(KEY); db=load(); save(); render();}};
+}
+function download(name,text,type){const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click();}
+
+/* ---------- Dialogs ---------- */
+const dlg=$("#dlg");
+function openDlg(html,onSubmit){
+  dlg.innerHTML=html; dlg.showModal();
+  const form=dlg.querySelector("form");
+  form.onsubmit=e=>{e.preventDefault(); onSubmit(new FormData(form)); save(); dlg.close(); render();};
+  dlg.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>dlg.close());
+}
+function editBook(id){
+  const b=id?book(id):{title:"",author:"",cat:0,minAge:"",maxAge:"",lang:"en",copies:1,shelf:"",note:"",verify:false};
+  openDlg(`<form><h2>${id?"Edit book":"Add a book"}</h2>
+    <label>Title<input name="title" required value="${esc(b.title)}"></label>
+    <label>Author / publisher<input name="author" value="${esc(b.author)}"></label>
+    <label>Category<select name="cat">${CATEGORIES.map((c,i)=>`<option value="${i}" ${b.cat===i?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+    <div class="two"><label>Youngest age<input type="number" name="minAge" value="${b.minAge??""}"></label>
+      <label>Oldest age (blank = and up)<input type="number" name="maxAge" value="${b.maxAge??""}"></label></div>
+    <div class="two"><label>Language<select name="lang">${[["en","English"],["ml","Malayalam"],["ar","Arabic"]].map(([v,t])=>`<option value="${v}" ${b.lang===v?"selected":""}>${t}</option>`).join("")}</select></label>
+      <label>Copies<input type="number" name="copies" min="1" value="${b.copies||1}"></label></div>
+    <label>Shelf / location<input name="shelf" value="${esc(b.shelf)}" placeholder="e.g. Living room, top shelf"></label>
+    <label>Note<input name="note" value="${esc(b.note)}"></label>
+    <label style="color:var(--ink)"><input type="checkbox" name="verify" ${b.verify?"checked":""} style="width:auto"> Title/author still needs checking</label>
+    <div class="row" style="margin-top:16px;justify-content:space-between">
+      ${id?`<button type="button" class="btn danger" id="del">Delete</button>`:"<span></span>"}
+      <div class="row"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Save</button></div></div>
+  </form>`, fd=>{
+    const data={title:fd.get("title").trim(),author:fd.get("author").trim(),cat:+fd.get("cat"),
+      minAge:fd.get("minAge")===""?null:+fd.get("minAge"),maxAge:fd.get("maxAge")===""?null:+fd.get("maxAge"),
+      lang:fd.get("lang"),copies:+fd.get("copies")||1,shelf:fd.get("shelf"),note:fd.get("note"),verify:!!fd.get("verify")};
+    if(id) Object.assign(b,data); else db.books.push({id:uid(),addedAt:today(),...data});
+  });
+  if(id) $("#del").onclick=()=>{ if(confirm(`Delete "${b.title}" and its reading records?`)){
+    db.books=db.books.filter(x=>x.id!==id); db.reads=db.reads.filter(r=>r.bookId!==id); db.loans=db.loans.filter(l=>l.bookId!==id); save(); dlg.close(); render();}};
+}
+function editRead(bid,mid){
+  const b=book(bid), m=member(mid), r=readOf(bid,mid)||{status:"",start:"",end:"",rating:0,note:"",readAloud:ageOf(m)!=null&&ageOf(m)<6,times:1};
+  openDlg(`<form><h2 style="color:${m.color}">${esc(m.name)} · ${esc(b.title)}</h2>
+    <label>Status<select name="status" id="st">
+      <option value="">Not started (remove)</option>${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${r.status===k?"selected":""}>${v}</option>`).join("")}</select></label>
+    <div class="two"><label>Started<input type="date" name="start" value="${r.start||""}"></label>
+      <label>Finished<input type="date" name="end" value="${r.end||""}"></label></div>
+    <label>Rating<select name="rating">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${r.rating==n?"selected":""}>${n?"★".repeat(n):"No rating"}</option>`).join("")}</select></label>
+    <label>Thoughts / favourite part<textarea name="note">${esc(r.note)}</textarea></label>
+    <div class="two"><label style="color:var(--ink)"><input type="checkbox" name="readAloud" ${r.readAloud?"checked":""} style="width:auto"> Read aloud together</label>
+      <label>Times read<input type="number" name="times" min="1" value="${r.times||1}"></label></div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Save</button></div>
+  </form>`, fd=>{
+    const status=fd.get("status");
+    db.reads=db.reads.filter(x=>!(x.bookId===bid&&x.memberId===mid));
+    if(!status) return;
+    let start=fd.get("start"), end=fd.get("end");
+    if(status!=="want"&&!start) start=today();
+    if(status==="done"&&!end) end=today();
+    db.reads.push({id:r.id||uid(),bookId:bid,memberId:mid,status,start,end,rating:+fd.get("rating"),note:fd.get("note"),readAloud:!!fd.get("readAloud"),times:+fd.get("times")||1});
+  });
+}
+function lendBook(bid){
+  openDlg(`<form><h2>Lend “${esc(book(bid).title)}”</h2>
+    <label>Borrower<input name="borrower" required placeholder="e.g. Aisha (Norah's classmate)"></label>
+    <div class="two"><label>Lent on<input type="date" name="date" value="${today()}"></label>
+      <label>Due back<input type="date" name="due"></label></div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Lend</button></div>
+  </form>`, fd=>db.loans.push({id:uid(),bookId:bid,borrower:fd.get("borrower"),date:fd.get("date")||today(),due:fd.get("due"),returned:""}));
+}
+
+save(); render();
+</script>
+</body>
+</html>
